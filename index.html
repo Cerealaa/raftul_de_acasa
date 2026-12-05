@@ -25,9 +25,11 @@
 
         <link rel="stylesheet" href="./resurse/css/reset.css">
         <link rel="stylesheet" href="./resurse/css/stil.css">
+        <link rel="stylesheet" href="./resurse/css/meniu.css">
+        <link rel="stylesheet" href="./resurse/css/printare.css" media="print">
 
         <!-- Font Awesome -->
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
 
     </head>
 
@@ -37,11 +39,23 @@
                 <h1> Raftul de acasă</h1>
                 <p>Locul unde fiecare carte își găsește cititorul, iar fiecare cititor se simte acasă.</p>
             </hgroup>
-            <nav>
-                <ul>
+                        <nav id="meniu-navigare">
+                <input type="checkbox" id="comutator-meniu" aria-label="Deschide sau închide meniul">
+                <label for="comutator-meniu" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </label>
+                <ul class="meniu-principal">
                     <li>
-                        <a href="./index.html">Acasă</a>
-                        <ul>
+                        <a href="./index.html" aria-label="Acasă">
+                            <i class="fa-regular fa-house" aria-hidden="true"></i>
+                            <span class="text-meniu">Acasă</span></a>
+                        <input type="checkbox" id="comutator-acasa" class="comutator-submeniu" aria-label="Deschide sau închide submeniul Acasă">
+                        <label for="comutator-acasa" class="buton-submeniu">
+                            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                        </label>
+                        <ul class="submeniu">
                             <li><a href="#bun-venit">Bun venit</a></li>
                             <li><a href="#noutati">Noutăți editoriale</a></li>
                             <li><a href="#bestselleruri">Bestselleruri</a></li>
@@ -52,9 +66,30 @@
                             <li><a href="#contact">Contact</a></li>
                         </ul>
                     </li>
-                    <li><a href="./catalog.html">Catalog</a></li>
-                    <li><a href="./cos.html">Coș</a></li>
-                    <li><a href="./cont.html">Contul meu</a></li>
+                    <li>
+                        <a href="./catalog.html" aria-label="Catalog">
+                            <i class="fa-solid fa-book" aria-hidden="true"></i>
+                            <span class="text-meniu">Catalog</span></a>
+                    </li>
+                    <li>
+                        <a href="./cos.html" aria-label="Coș">
+                            <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+                            <span class="text-meniu">Coș</span></a>
+                    </li>
+                    <li>
+                        <a href="./cont.html" aria-label="Contul meu">
+                            <i class="fa-regular fa-user" aria-hidden="true"></i>
+                            <span class="text-meniu">Contul meu</span></a>
+                        <input type="checkbox" id="comutator-cont" class="comutator-submeniu" aria-label="Deschide sau închide submeniul Contul meu">
+                        <label for="comutator-cont" class="buton-submeniu">
+                            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                        </label>
+                        <ul class="submeniu">
+                            <li><a href="./profil.html">Profilul meu</a></li>
+                            <li><a href="./comenzi.html">Comenzile mele</a></li>
+                            <li><a href="./vouchere.html">Voucherele mele</a></li>
+                        </ul>
+                    </li>
                 </ul>
             </nav>
         </header>
@@ -75,7 +110,7 @@
                     </a>
                     <figcaption>Un colț de lectură în care fiecare poveste te face să te simți acasă.</figcaption>
                 </figure>
-                <p><a href="./resurse/imagini/biblioteca_original.webp" download="raftul_de_acasa_colt_de_lectura.webp">Descarcă imaginea colțului de lectură</a></p>
+                <p class="ascuns-la-printare"><a href="./resurse/imagini/biblioteca_original.webp" download="raftul_de_acasa_colt_de_lectura.webp">Descarcă imaginea colțului de lectură</a></p>
             </section>
 
             <section id="noutati">
@@ -123,7 +158,7 @@
                 <p>Poți descoperi și alte recomandări de cărți, recenzii și opinii ale cititorilor pe platforma <a href="https://www.goodreads.com/" target="_blank" rel="noopener">Goodreads</a>.</p>
                 <p>Pentru a afla mai multe despre beneficiile cognitive ale lecturii, consultă: <a href="https://en.wikipedia.org/wiki/Reading#Cognitive_benefits" target="_blank" rel="noopener">https://en.wikipedia.org/<wbr>wiki/<wbr>Reading<wbr>#Cognitive_benefits</a>.</p>
                 
-                <section id="inspiratie-lectura">
+                <section id="inspiratie-lectura" class="ascuns-la-printare">
                     <h3>Inspirație pentru lectură</h3>
                     <div class="container-iframe">
                         <div class="taburi-iframe">
@@ -338,13 +373,12 @@
                 <span class="tooltip-top">Înapoi la începutul paginii</span>
             </a>
 
-            <p>
-                <small>
-                    &copy; 2026 Raftul de acasă. Toate drepturile rezervate.
+            <p><small>&copy; 2026 Raftul de acasă. Toate drepturile rezervate.
                     <br>
-                    Site creat la data de <time datetime="2026-12-01">1 decembrie 2026</time>.
-                </small>
-            </p>
+                    Site creat la data de <time datetime="2026-12-01">1 decembrie 2026</time>.</small></p>
+
+            <p id="banner-printare">Acesta este un proiect școlar</p>
+
         </footer>
     </body>
 

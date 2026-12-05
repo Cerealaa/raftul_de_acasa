@@ -351,21 +351,36 @@ iframe {
 
 /* Efectul de hover al linkului de revenire */
 
-#link-top:hover {
-    opacity: 1;
+@media screen and (hover: hover) {
+    #link-top:hover {
+        opacity: 1;
+    }
+
+    #link-top:hover .cerc-top {
+        transform: rotate(90deg);
+    }
+
+    #link-top:hover .sageata-top {
+        filter: blur(0);
+    }
+
+    #link-top:hover .tooltip-top {
+        opacity: 1;
+        visibility: visible;
+    }
 }
 
-#link-top:hover .cerc-top {
-    transform: rotate(90deg);
-}
+/* Adaptarea linkului de revenire pentru dispozitivele fără hover */
 
-#link-top:hover .sageata-top {
-    filter: blur(0);
-}
+@media screen and (hover: none) {
+    #link-top {
+        opacity: 1;
+        -webkit-tap-highlight-color: transparent;
+    }
 
-#link-top:hover .tooltip-top {
-    opacity: 1;
-    visibility: visible;
+    #link-top .sageata-top {
+        filter: blur(0);
+    }
 }
 
 /* Stilizarea formulei MathML */
@@ -394,6 +409,12 @@ iframe {
 
 #grid-pagina > section {
     overflow-wrap: break-word;
+}
+
+/* Bannerul pentru imprimare */
+
+#banner-printare {
+    display: none;
 }
 
 /* Layout - ecran mediu */

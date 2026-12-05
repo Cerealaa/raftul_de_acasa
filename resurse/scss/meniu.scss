@@ -1,0 +1,388 @@
+/* Variabile SASS */
+
+$grosime-text-meniu: 700;
+$latime-optiune-meniu: 10rem;
+$durata-tranzitie-meniu: 0.3s;
+$latime-submeniu: 14rem;
+$latime-hamburger: 2rem;
+$inaltime-hamburger: 1.5rem;
+$grosime-bara-hamburger: 3px;
+$durata-aparitie-meniu: 0.6s;
+$durata-aparitie-hamburger: 0.8s;
+$intarziere-bara-hamburger: 300ms;
+
+/* Stiluri comune pentru indicatorii de focus */
+
+%indicator-focus {
+    outline: 2px solid var(--culoare-fundal);
+    border-radius: 0.25rem;
+}
+
+/* Animația de apariție a meniului */
+
+@keyframes aparitie-meniu {
+    0% {
+        mask-position: 0 100%;
+    }
+
+    100% {
+        mask-position: 0 0;
+    }
+}
+
+/* Animația de apariție a barelor hamburgerului */
+
+@keyframes aparitie-bare-hamburger {
+    0% {
+        background-color: var(--culoare-highlight);
+        transform: translateX(-15px) scaleX(0.4);
+        opacity: 0;
+    }
+
+    50% {
+        background-color: var(--culoare-fundal-secundar);
+        transform: translateX(4px) scaleX(1.1);
+        opacity: 0.6;
+    }
+
+    100% {
+        background-color: var(--culoare-fundal);
+        transform: translateX(0) scaleX(1);
+        opacity: 1;
+    }
+}
+
+/* Stilizarea meniului de navigare */
+
+#meniu-navigare {
+    #comutator-meniu,
+    #hamburger,
+    .comutator-submeniu,
+    .buton-submeniu {
+        display: none;
+    }
+
+    ul {
+        list-style-type: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    li {
+        margin: 0;
+    }
+
+    a {
+        text-decoration: none;
+        font-weight: $grosime-text-meniu;
+        transition: color $durata-tranzitie-meniu ease;
+
+        &:hover {
+            color: var(--culoare-fundal-secundar);
+        }
+
+        &:focus-visible {
+            @extend %indicator-focus;
+            color: var(--culoare-fundal-secundar);
+            outline-offset: -2px;
+        }
+    }
+
+    #comutator-meniu:focus-visible + #hamburger {
+        @extend %indicator-focus;
+        outline-offset: 4px;
+    }
+
+    .comutator-submeniu:focus-visible + .buton-submeniu {
+        @extend %indicator-focus;
+        outline-offset: -2px;
+    }
+
+    .meniu-principal {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--spatiere-baza);
+
+        > li {
+            position: relative;
+            width: $latime-optiune-meniu;
+
+            > a {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: var(--spatiere-mica);
+                padding: var(--spatiere-mica);
+            }
+
+            &:first-child {
+                > a {
+                    gap: 0;
+                    transition: color $durata-tranzitie-meniu ease,
+                                gap $durata-tranzitie-meniu ease;
+
+                    .text-meniu {
+                        max-width: 0;
+                        opacity: 0;
+                        overflow: hidden;
+                        white-space: nowrap;
+                        transition: max-width $durata-tranzitie-meniu ease,
+                                    opacity $durata-tranzitie-meniu ease;
+                    }
+                }
+
+                &:hover,
+                &:focus-within {
+                    > a {
+                        gap: var(--spatiere-mica);
+
+                        .text-meniu {
+                            max-width: 5rem;
+                            opacity: 1;
+                        }
+                    }
+                }
+            }
+
+            .submeniu {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: $latime-submeniu;
+                background-color: var(--culoare-principala);
+                border-radius: 0 0 var(--raza-colturi) var(--raza-colturi);
+                z-index: 10;
+                visibility: hidden;
+                transform: scale(0);
+                transform-origin: top left;
+                transition: transform $durata-tranzitie-meniu ease,
+                            visibility $durata-tranzitie-meniu;
+
+                a {
+                    display: block;
+                    padding: var(--spatiere-mica);
+                    text-align: center;
+                }
+            }
+
+            &:hover,
+            &:focus-within {
+                .submeniu {
+                    visibility: visible;
+                    transform: scale(1);
+                }
+            }
+        }
+    }
+}
+
+/* Meniu pentru ecrane medii */
+
+@media screen and (max-width: 1200px) {
+    #meniu-navigare {
+        font-size: 0.9rem;
+
+        .meniu-principal {
+            > li {
+                > a {
+                    gap: 0;
+
+                    .text-meniu {
+                        display: none;
+                    }
+                }
+
+                &:first-child {
+                    &:hover,
+                    &:focus-within {
+                        > a {
+                            gap: 0;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/* Meniu pentru ecrane mici */
+
+@media screen and (max-width: 700px) {
+    #meniu-navigare {
+        #comutator-meniu {
+            display: block;
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            opacity: 0;
+        }
+
+        #hamburger {
+            display: block;
+            position: relative;
+            width: $latime-hamburger;
+            height: $inaltime-hamburger;
+            cursor: pointer;
+
+            span {
+                position: absolute;
+                left: 0;
+                width: 100%;
+                height: $grosime-bara-hamburger;
+                background-color: var(--culoare-fundal);
+                border-radius: var(--raza-colturi);
+                animation: aparitie-bare-hamburger $durata-aparitie-hamburger ease both;
+
+                &:nth-child(1) {
+                    top: 0;
+                }
+
+                &:nth-child(2) {
+                    top: calc(50% - #{$grosime-bara-hamburger} / 2);
+                }
+
+                &:nth-child(3) {
+                    bottom: 0;
+                }
+
+                @for $i from 1 through 3 {
+                    &:nth-child(#{$i}) {
+                        animation-delay: ($i - 1) * $intarziere-bara-hamburger;
+                    }
+                }
+            }
+        }
+
+        .meniu-principal {
+            display: none;
+            flex-direction: column;
+            gap: 0;
+            mask-image: linear-gradient(to bottom, black 45%, transparent 55%);
+            mask-size: 100% 250%;
+            mask-position: 0 0;
+            mask-repeat: no-repeat;
+
+            > li {
+                width: 100%;
+
+                > a {
+                    gap: var(--spatiere-mica);
+
+                    .text-meniu {
+                        display: inline;
+                    }
+                }
+
+                &:first-child {
+                    > a {
+                        gap: 0;
+
+                        .text-meniu {
+                            display: none;
+                        }
+                    }
+                }
+
+                .submeniu {
+                    position: static;
+                    width: 100%;
+                    display: none;
+                    visibility: visible;
+                    transform: none;
+                    transition: none;
+                }
+
+                &:hover,
+                &:focus-within {
+                    .submeniu {
+                        display: block;
+                        transform: none;
+                    }
+                }
+            }
+        }
+
+        #comutator-meniu:checked ~ .meniu-principal {
+            display: flex;
+            animation: aparitie-meniu $durata-aparitie-meniu ease;
+        }
+    }
+}
+
+/* Meniu pentru dispozitive fără hover */
+
+@media screen and (hover: none) {
+    #meniu-navigare {
+        .meniu-principal {
+            > li {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: center;
+                .comutator-submeniu {
+                    display: block;
+                    position: absolute;
+                    width: 1px;
+                    height: 1px;
+                    opacity: 0;
+                }
+
+                .buton-submeniu {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    width: 2rem;
+                    height: 2rem;
+                    cursor: pointer;
+
+                    i {
+                        transition: transform $durata-tranzitie-meniu ease;
+                    }
+                }
+
+                &:hover,
+                &:focus-within {
+                    .submeniu {
+                        display: none;
+                        visibility: hidden;
+                        transform: scale(0);
+                    }
+                }
+
+                .comutator-submeniu:checked ~ .submeniu {
+                    display: block;
+                    visibility: visible;
+                    transform: scale(1);
+                }
+
+                .comutator-submeniu:checked + .buton-submeniu {
+                    i {
+                        transform: rotate(180deg);
+                    }
+                }
+            }
+        }
+    }
+}
+
+/* Animația submeniurilor pe ecranele tactile medii și mari */
+
+@media screen and (min-width: 701px) and (hover: none) {
+    #meniu-navigare {
+        .meniu-principal {
+            > li {
+                .submeniu {
+                    display: block;
+                }
+
+                &:hover,
+                &:focus-within {
+                    .submeniu {
+                        display: block;
+                    }
+                }
+            }
+        }
+    }
+}
