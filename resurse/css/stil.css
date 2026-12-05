@@ -1,0 +1,153 @@
+/* Schema cromatica */
+
+body {
+    --culoare-principala: #344020;
+    --culoare-secundara: #656F36;
+    --culoare-highlight: #965B2F;
+    --culoare-fundal-secundar: #D2A582;
+    --culoare-border: #D3C5A2;
+    --culoare-fundal: #FAF7F0;
+    --culoare-text: #2D3719;
+}
+
+/* Layout - ecran mare */
+
+#grid-pagina {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+
+    grid-template-areas:
+        "z1 z1 z1 z1 z1 z1 z1 z1"
+        "z2 z2 z2 z2 z8 z8 z8 z8"
+        "z5 z5 z6 z6 z8 z8 z8 z8"
+        "z4 z4 z4 z3 z3 z3 z7 z7";
+
+    gap: var(--spatiere-baza);
+}
+
+/* Ascoierea sectiunilor cu zonele gridului */
+
+#bun-venit{
+    grid-area: z1;
+}
+
+#oferte {
+    grid-area: z2;
+}
+
+#evenimente {
+    grid-area: z3;
+}
+
+#despre {
+    grid-area: z4;
+}
+
+#noutati {
+    grid-area: z5;
+}
+
+#bestselleruri {
+    grid-area: z6;
+}
+
+#intrebari-frecvente {
+    grid-area: z7;
+}
+
+#recomandari {
+    grid-area: z8;
+}
+
+
+/* Delimitarea zonelor gridului */
+
+#grid-pagina > section {
+    border: 0.1rem solid var(--culoare-border);
+    min-width: 0;
+}
+
+
+/* Redimensionarea imaginilor */
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+
+/* Redimensionarea elementelor iframe */
+
+iframe {
+    max-width: 100%;
+}
+
+#recomandari iframe {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+}
+
+#contact iframe {
+    width: 100%;
+    max-width: 600px;
+}
+
+
+/* Prevenirea depasirii zonelor de catre text */
+
+#grid-pagina > section {
+    overflow-wrap: break-word;
+}
+
+
+/* Layout - ecran mediu */
+
+@media screen and (max-width: 1200px) {
+    html {
+        font-size: 15px;
+    }
+
+    #grid-pagina {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        grid-template-areas:
+            "z1 z1"
+            "z2 z2"
+            "z5 z6"
+            "z8 z8"
+            "z4 z3"
+            "z7 z7";
+
+        gap: var(--spatiere-mica);
+    }
+}
+
+/* Layout - ecran mic */
+
+@media screen and (max-width: 700px) {
+    html {
+        font-size: 14px;
+    }
+
+    #grid-pagina {
+        grid-template-columns: minmax(0, 1fr);
+
+        grid-template-areas:
+            "z1"
+            "z5"
+            "z6"
+            "z8"
+            "z2"
+            "z3"
+            "z4"
+            "z7";
+
+        gap: calc(var(--spatiere-mica) / 2);
+    }
+
+    /* Dezactivarea animatiilor */
+    *, *::before, *::after {
+        animation: none;
+    }
+}

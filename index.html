@@ -3,6 +3,7 @@
 
     <head>
         <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta name="author" content="Teodora Cristina Petroaica">
         <meta name="description" content="Raftul de acasă - locul unde fiecare carte își găsește cititorul, iar fiecare cititor se simte acasă. Descoperă povești, noutăți editoriale și recomandări de lectură.">
         <meta name="keywords" content="Raftul de Acasa, librărie online, lectură, cumpărături online, noutăți editoriale, bestselleruri, recomandări de cărți">
@@ -49,8 +50,8 @@
             </nav>
         </header>
 
-        <main>
-            <section id= "bun-venit!">
+        <main id="grid-pagina">
+            <section id= "bun-venit">
                 <h2>Bine ai venit la Raftul de acasă!</h2>
                 <p>Am creat această <b>librărie online</b> pentru toți cei care iubesc momentele de liniște, o cană de ceai și o carte bună. Ne dorim ca fiecare experiență de cumpărături online să fie simplă și plăcută.</p>
                 <p>Descoperă cele mai recente <b>noutăți editoriale</b>, <b>bestselleruri</b> și <b>recomandări de cărți</b>, atent alese pentru a transforma fiecare moment de lectură într-o <em>experiență deosebită</em>.</p>
@@ -132,59 +133,63 @@
                 <h2>Oferte și promoții</h2>
                 <p>Bucură-te de cumpărături online la prețuri avantajoase și descoperă reducerile pregătite pentru iubitorii de lectură.</p>
 
-                <table>
-                    <caption>Calendarul promoțiilor Raftul de acasă</caption>
-                    <thead>
-                        <tr>
-                            <th scope="col">Perioada</th>
-                            <th scope="col">Categoria</th>
-                            <th scope="col">Reducere</th>
-                            <th scope="col">Cod promoțional</th>
-                        </tr>
-                    </thead>
+                <div class="container-tabel">
+                    <table>
+                        <caption>Calendarul promoțiilor Raftul de acasă</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Perioada</th>
+                                <th scope="col">Categoria</th>
+                                <th scope="col">Reducere</th>
+                                <th scope="col">Cod promoțional</th>
+                            </tr>
+                        </thead>
 
-                    <tbody>
-                        <tr>
-                            <td rowspan="2">12-13 decembrie</td>
-                            <td>Ficțiune</td>
-                            <td>20%</td>
-                            <td>FICTIUNE20</td>
-                        </tr>
+                        <tbody>
+                            <tr>
+                                <td rowspan="2">12-13 decembrie</td>
+                                <td>Ficțiune</td>
+                                <td>20%</td>
+                                <td>FICTIUNE20</td>
+                            </tr>
 
-                        <tr>
-                            <td>Fantasy</td>
-                            <td>15%</td>
-                            <td>FANTASY15</td>
-                        </tr>
+                            <tr>
+                                <td>Fantasy</td>
+                                <td>15%</td>
+                                <td>FANTASY15</td>
+                            </tr>
 
-                        <tr>
-                            <td rowspan="3">20-24 decembrie</td>
-                            <td>Romance</td>
-                            <td>25%</td>
-                            <td>ROMANCE25</td>
-                        </tr>
+                            <tr>
+                                <td rowspan="3">20-24 decembrie</td>
+                                <td>Romance</td>
+                                <td>25%</td>
+                                <td>ROMANCE25</td>
+                            </tr>
 
-                        <tr>
-                            <td>Thriller</td>
-                            <td>20%</td>
-                            <td>THRILLER20</td>
-                        </tr>
+                            <tr>
+                                <td>Thriller</td>
+                                <td>20%</td>
+                                <td>THRILLER20</td>
+                            </tr>
 
-                        <tr>
-                            <td>Dezvoltare personală</td>
-                            <td>10%</td>
-                            <td>LECTURA10</td>
-                        </tr>
-                    </tbody>
+                            <tr>
+                                <td>Dezvoltare personală</td>
+                                <td>10%</td>
+                                <td>LECTURA10</td>
+                            </tr>
+                        </tbody>
 
-                    <tfoot>
-                        <tr>
-                            <td colspan="4">
-                                <strong>Atenție!</strong> Ofertele sunt valabile în limita stocului disponibil.
-                            </td>
-                        </tr>
-                    </tfoot>
-                </table>
+                        <tfoot>
+                            <tr>
+                                <td colspan="4">
+                                    <strong>Atenție!</strong> Ofertele sunt valabile în limita stocului disponibil.
+                                </td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>    
+
+            </section>
 
                 <section id="calcul-reducere">
                     <h3>Cum se calculează prețul redus?</h3>
@@ -220,7 +225,6 @@
                     <p>De exemplu, o carte care costă inițial 50 de lei, cu o reducere de 20%, va avea un preț final de 40 de lei.</p>
                 </section>
 
-            </section>
             
             <section id="evenimente">
                 <h2>Calendarul evenimentelor</h2>
@@ -273,9 +277,10 @@
                         <dd>Posibilitatea de a primi o notificare prin e-mail atunci când o carte revine în stoc.</dd>
                     </dl>
                 </section>
+            </section>
 
-                <section id="intrebari-frecvente">
-                    <h3>Întrebări frecvente</h3>
+            <section id="intrebari-frecvente">
+                    <h2>Întrebări frecvente</h2>
 
                     <details>
                         <summary>În ce limbi sunt disponibile cărțile?</summary>
@@ -296,9 +301,8 @@
                         <summary>Cum pot utiliza un voucher?</summary>
                         <p>Introdu codul voucherului în câmpul dedicat din coșul de cumpărături, înainte de finalizarea comenzii.</p>
                     </details>
-                </section>
-
             </section>
+
         </main>
 
         <footer id="contact">

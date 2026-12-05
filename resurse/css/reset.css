@@ -13,6 +13,7 @@
 
 html {
     font-size: 16px;
+    transition: font-size 0.3s ease;
 }
 
 body {
@@ -23,6 +24,9 @@ body {
 
     font-size: var(--dimensiune-text);
     line-height: 1.5;
+
+    color: var(--culoare-text);
+    background-color: var(--culoare-fundal);
 }
 
 
