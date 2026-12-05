@@ -1,0 +1,26 @@
+# Dependinte Node.js
+node_modules/
+
+# Variabile de mediu si date confidentiale
+.env
+.env.*
+!.env.example
+
+# Fisiere de log
+*.log
+
+# Fisiere temporare Windows
+Thumbs.db
+Desktop.ini
+
+# Fisiere temporare Microsoft Office
+~$*
+
+# Scripturi SQL intermediare
+/carti noi.sql
+/carti originale.sql
+/carti.sql
+/purge.sql
+
+# Fragmente de cod pentru referinta
+/.txt

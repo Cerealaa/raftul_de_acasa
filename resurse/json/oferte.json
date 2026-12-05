@@ -1,0 +1,47 @@
+{
+  "oferte_cofetarie": [
+    {
+      "timp": "2026-01-03T10:00:00Z",
+      "descriere": "Reducere 20% la toate produsele cu ciocolată în prima oră de la deschidere."
+    },
+    {
+      "timp": "2026-01-12T12:30:00Z",
+      "descriere": "Promoție Lunch Break: Atentie! O cafea gratis la orice felie de tort comandată."
+    },
+    {
+      "timp": "2026-02-24T09:00:00Z",
+      "descriere": "Degustare gratuită de macarons artizanali pentru primii 20 de clienți."
+    },
+    {
+      "timp": "2026-02-04T17:00:00Z",
+      "descriere": "Atentie. Happy Hour: 1+1 gratis la toate briosele cu fructe de pădure."
+    },
+    {
+      "timp": "2026-02-05T11:00:00Z",
+      "descriere": "Atentie! Lansare colecție nouă de eclere cu fistic și zmeură."
+    },
+    {
+      "timp": "2026-02-05T15:00:00Z",
+      "descriere": "Atelier de decorat fursecuri pentru copii - participare liberă."
+    },
+    {
+      "timp": "2026-02-06T08:30:00Z",
+      "descriere": "Micul dejun dulce: Croissant cu unt și gem de casă la doar 5 lei."
+    },
+    {
+      "timp": "2026-02-16T18:00:00Z",
+      "descriere": "Reducere de seară: 40% discount la produsele rămase în vitrină."
+    },
+    {
+      "timp": "2026-03-07T10:00:00Z",
+      "descriere": "Pachet de weekend: Comandă un tort întreg și primești 6 minitarte cadou."
+    },
+    {
+      "timp": "2026-04-07T14:00:00Z",
+      "descriere": "Prezentare specială: Torturi personalizate pentru evenimente cu consultant dedicat."
+    }
+  ],
+  "luni": [
+    "Ianuarie", "Februarie", "Martie", "Aprilie", "Mai", "Iunie", "Iulie", "August", "Septembrie", "Octombrie", "Noiembrie", "Decembrie"
+  ]
+}
