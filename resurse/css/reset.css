@@ -1,0 +1,141 @@
+/* Resetarea spatiilor implicite si a modelului de dimensionare */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+/* Variabile pentru dimensiuni si spatiere */
+
+html {
+    font-size: 16px;
+}
+
+body {
+    --dimensiune-text: 1rem;
+    --spatiere-baza: 1rem;
+    --spatiere-mica: calc(var(--spatiere-baza) / 2);
+    --spatiere-mare: calc(var(--spatiere-baza) * 2);
+
+    font-size: var(--dimensiune-text);
+    line-height: 1.5;
+}
+
+
+/* Redefinirea titlurilor si a paragrafelor */
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: var(--spatiere-mica);
+}
+
+h1 {
+    font-size: 2rem;
+}
+
+h2 {
+    font-size: 1.5rem;
+}
+
+h3 {
+    font-size: 1.25rem;
+}
+
+h4, h5, h6 {
+    font-size: 1rem;
+}
+
+p {
+    margin-bottom: var(--spatiere-baza);
+}
+
+
+/* Redefinirea stilurilor de text */
+
+b, strong {
+    font-weight: 700;
+}
+
+i, em, dfn, cite {
+    font-style: italic;
+}
+
+small {
+    font-size: 0.85rem;
+}
+
+sub, sup {
+    font-size: 0.75em;
+}
+
+address {
+    font-style: normal;
+}
+
+
+/* Redefinirea listelor */
+
+ul, ol {
+    padding-left: var(--spatiere-mare);
+    margin-bottom: var(--spatiere-baza);
+}
+
+ul {
+    list-style-type: disc;
+}
+
+ul ul {
+    list-style-type: circle;
+}
+
+ol {
+    list-style-type: decimal;
+}
+
+li {
+    margin-bottom: var(--spatiere-mica);
+}
+
+dt {
+    font-weight: 700;
+}
+
+dd {
+    margin-left: var(--spatiere-baza);
+    margin-bottom: var(--spatiere-mica);
+}
+
+
+/* Redefinirea linkurilor */
+
+a {
+    color: inherit;
+    text-decoration: underline;
+}
+
+
+/* Redefinirea tabelelor */
+
+table {
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+
+th, td {
+    padding: var(--spatiere-mica);
+    text-align: left;
+}
+
+th {
+    font-weight: 700;
+}
+
+caption {
+    font-weight: 700;
+    padding: var(--spatiere-mica);
+}
