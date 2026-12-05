@@ -18,8 +18,17 @@
         <link rel="manifest" href="./resurse/ico/site.webmanifest">
         <meta name="msapplication-TileColor" content="#FAF7F0">
 
+        <!-- Google Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Open+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
         <link rel="stylesheet" href="./resurse/css/reset.css">
         <link rel="stylesheet" href="./resurse/css/stil.css">
+
+        <!-- Font Awesome -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
     </head>
 
     <body>
@@ -74,7 +83,7 @@
             </section>
 
             <section id="bestselleruri">
-                <h2>Bestselleruri</h2>
+                <h2><i class="fa-solid fa-book-open icon-tematic" aria-hidden="true"></i> Bestselleruri</h2>
                 <p>Un <dfn>bestseller</dfn> este o carte care se bucură de un succes comercial deosebit, înregistrând un număr mare de vânzări. Descoperă cele mai apreciate titluri de către cititorii noștri.</p>
                 
                 <section id="carti-apreciate">
@@ -116,16 +125,18 @@
                 
                 <section id="inspiratie-lectura">
                     <h3>Inspirație pentru lectură</h3>
-                    <div>
-                        <a href="https://www.youtube.com/embed/yIohD8KjdIg" target="iframe-lectura">Cum să citim mai mult</a>
-                        <a href="https://www.youtube.com/embed/bpPsw78RRYA" target="iframe-lectura">Recomandări de cărți</a>
-                        <a href="https://www.youtube.com/embed/VnhWbpTny_Q" target="iframe-lectura">Relația noastră cu lectura</a>
-                    </div>
+                    <div class="container-iframe">
+                        <div class="taburi-iframe">
+                            <a href="https://www.youtube.com/embed/yIohD8KjdIg" target="iframe-lectura">Cum să citim mai mult</a>
+                            <a href="https://www.youtube.com/embed/bpPsw78RRYA" target="iframe-lectura">Recomandări de cărți</a>
+                            <a href="https://www.youtube.com/embed/VnhWbpTny_Q" target="iframe-lectura">Relația noastră cu lectura</a>
+                        </div>
 
-                     <iframe name="iframe-lectura" width="560" height="315" src="https://www.youtube.com/embed/yIohD8KjdIg"
+                        <iframe name="iframe-lectura" width="560" height="315" src="https://www.youtube.com/embed/yIohD8KjdIg"
                         title="Videoclipuri despre cărți și lectură"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen>
-                    </iframe>
+                        </iframe>
+                    </div>
                 </section>
             </section>
 
@@ -189,19 +200,17 @@
                     </table>
                 </div>    
 
-            </section>
-
                 <section id="calcul-reducere">
                     <h3>Cum se calculează prețul redus?</h3>
                     <p>Prețul final al unei cărți după aplicarea unei reduceri procentuale se calculează folosind formula:</p>
 
-                    <math display="block">
-                        <msub>
+                    <math display="block" class="formula-pret">
+                        <msub class="pret-final">
                             <mi>P</mi>
                             <mtext>final</mtext>
                         </msub>
                         <mo>=</mo>
-                        <msub>
+                        <msub class="pret-initial">
                             <mi>P</mi>
                             <mtext>inițial</mtext>
                         </msub>
@@ -210,7 +219,7 @@
                         <mn>1</mn>
                         <mo>−</mo>
                         <mfrac>
-                            <mi>r</mi>
+                            <mi class="procent-reducere">r</mi>
                             <mn>100</mn>
                         </mfrac>
                         <mo>)</mo>
@@ -224,7 +233,7 @@
                         </ul>
                     <p>De exemplu, o carte care costă inițial 50 de lei, cu o reducere de 20%, va avea un preț final de 40 de lei.</p>
                 </section>
-
+            </section>
             
             <section id="evenimente">
                 <h2>Calendarul evenimentelor</h2>
@@ -242,7 +251,7 @@
                     </li>
 
                     <li>
-                        <b>Povești sub brad</b> -
+                        <b><i class="fa-solid fa-gift fa-bounce icon-tematic" aria-hidden="true"></i>Povești sub brad</b> -
                         <time datetime="2026-12-20">20 decembrie 2026</time>, ora <time datetime="12:00">12:00</time>. Recomandări de cărți și oferte speciale pentru cadourile de Crăciun.
                     </li>
                 </ul>
@@ -323,7 +332,11 @@
                 width="600" height="450" title="Harta Facultății de Matematică și Informatică" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin">
             </iframe>
 
-            <p><a href="#inceput">Înapoi la începutul paginii</a></p>
+            <a href="#inceput" id="link-top" aria-label="Înapoi la începutul paginii">
+                <span class="cerc-top"></span>
+                <span class="sageata-top" aria-hidden="true">&#8593;</span>
+                <span class="tooltip-top">Înapoi la începutul paginii</span>
+            </a>
 
             <p>
                 <small>

@@ -8,6 +8,30 @@ body {
     --culoare-border: #D3C5A2;
     --culoare-fundal: #FAF7F0;
     --culoare-text: #2D3719;
+    --culoare-hover-tabel: rgba(150, 91, 47, 0.7);
+    --culoare-hover-taburi: rgba(211, 197, 162, 0.5);
+
+    --spatiere-laterala: 3rem;
+    padding-left: var(--spatiere-laterala);
+    padding-right: var(--spatiere-laterala);
+    --padding-zone: var(--spatiere-baza);
+    --raza-colturi: 0.75rem;
+    --umbra-zone: 0 0.2rem 0.5rem var(--culoare-border);
+    --dimensiune-link-top: 3.5rem;
+    --grosime-border-top: 0.25rem;
+
+    /* Fonturi */
+
+    --font-titluri: "Lora", Georgia, serif;
+    --font-text: "Open Sans", Arial, sans-serif;
+
+    font-family: var(--font-text);
+}
+
+/* Fontul pentru titluri */
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-titluri);
 }
 
 /* Layout - ecran mare */
@@ -29,6 +53,7 @@ body {
 
 #bun-venit{
     grid-area: z1;
+    background-color: var(--culoare-border);
 }
 
 #oferte {
@@ -59,14 +84,61 @@ body {
     grid-area: z8;
 }
 
-
 /* Delimitarea zonelor gridului */
 
 #grid-pagina > section {
     border: 0.1rem solid var(--culoare-border);
     min-width: 0;
+    overflow-wrap: break-word;
+    padding: var(--padding-zone);
+
+    background-color: var(--culoare-fundal);
+    border-radius: var(--raza-colturi);
+    box-shadow: var(--umbra-zone);
 }
 
+header, footer {
+    padding: var(--padding-zone);
+
+    background-color: var(--culoare-principala);
+    color: var(--culoare-fundal);
+    border: 0.1rem solid var(--culoare-secundara);
+    border-radius: var(--raza-colturi);
+    box-shadow: var(--umbra-zone);
+}
+
+header {
+    margin-bottom: var(--spatiere-baza);
+}
+
+footer {
+    margin-top: var(--spatiere-baza);
+}
+
+#grid-pagina > #bun-venit {
+    background-color: var(--culoare-border);
+}
+
+/* Accente cromatice */
+
+#grid-pagina h3 {
+    color: var(--culoare-highlight);
+}
+
+#grid-pagina a {
+    color: var(--culoare-highlight);
+}
+
+#grid-pagina strong {
+    color: var(--culoare-highlight);
+}
+
+/* Iconite Font Awesome */
+
+.icon-tematic {
+    color: var(--culoare-highlight);
+    margin-right: var(--spatiere-mica);
+}
 
 /* Redimensionarea imaginilor */
 
@@ -75,6 +147,11 @@ img {
     height: auto;
 }
 
+#bun-venit picture img {
+    width: 100%;
+    max-width: 40rem;
+    min-width: min(100%, 10rem);
+}
 
 /* Redimensionarea elementelor iframe */
 
@@ -84,28 +161,250 @@ iframe {
 
 #recomandari iframe {
     width: 100%;
+    max-width: 35rem;
+    min-width: min(100%, 15rem);
     height: auto;
     aspect-ratio: 16 / 9;
 }
 
 #contact iframe {
     width: 100%;
-    max-width: 600px;
+    max-width: 37.5rem;
+    min-width: min(100%, 15rem);
+    height: auto;
+    aspect-ratio: 4 / 3;
 }
 
+/* Containerul tabelului */
+
+.container-tabel {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+}
+
+/* Stilizarea tabelului */
+
+.container-tabel table {
+    width: 100%;
+    border: 0.375rem inset var(--culoare-secundara);
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.container-tabel caption {
+    caption-side: bottom;
+}
+
+.container-tabel th,
+.container-tabel td {
+    border: 1px solid var(--culoare-border);
+    border-top: 0;
+    border-left: 0;
+}
+
+.container-tabel thead {
+    background-color: var(--culoare-principala);
+    color: var(--culoare-fundal);
+}
+
+.container-tabel tfoot {
+    background-color: var(--culoare-border);
+}
+
+/* Borduri orizontale alternante */
+
+.container-tabel thead th {
+    border-bottom-color: var(--culoare-highlight);
+}
+
+.container-tabel tbody tr:nth-child(odd) td {
+    border-bottom-color: var(--culoare-secundara);
+}
+
+.container-tabel tbody tr:nth-child(even) td {
+    border-bottom-color: var(--culoare-highlight);
+}
+
+/* Corectarea bordurii pentru celula unita */
+
+.container-tabel tbody tr:nth-child(odd) td[rowspan="2"] {
+    border-bottom-color: var(--culoare-highlight);
+}
+
+/* Efectul de hover asupra randurilor */
+
+.container-tabel tbody tr {
+    outline: 0.375rem solid transparent;
+    outline-offset: -0.375rem;
+    transition: outline-color 0.5s ease;
+}
+
+.container-tabel tbody tr:hover {
+    outline-color: var(--culoare-hover-tabel);
+}
 
 /* Prevenirea depasirii zonelor de catre text */
+
+/* Stilizarea taburilor video */
+
+.container-iframe {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 35rem;
+}
+
+.taburi-iframe {
+    display: flex;
+    justify-content: center;
+    gap: var(--spatiere-mica);
+}
+
+.taburi-iframe a {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: var(--spatiere-mica);
+    font-weight: 700;
+    text-decoration: none;
+    min-width: 0;
+    background-color: var(--culoare-fundal);
+    border: 1px solid var(--culoare-secundara);
+    border-bottom: none;
+    border-radius: var(--raza-colturi) var(--raza-colturi) 0 0;
+    box-shadow: 0 0 0.5rem var(--culoare-secundara);
+    transition: background-color 0.5s ease;
+}
+
+.taburi-iframe a:hover {
+    background-color: var(--culoare-hover-taburi);
+}
+
+#grid-pagina .taburi-iframe a {
+    color: var(--culoare-principala);
+}
+
+.container-iframe iframe {
+    border: 0.3rem solid var(--culoare-principala);
+}
+
+/* Link de revenire la inceputul paginii */
+
+#link-top {
+    position: fixed;
+    bottom: var(--spatiere-baza);
+    right: calc(var(--spatiere-laterala) + var(--spatiere-mica));
+    width: var(--dimensiune-link-top);
+    height: var(--dimensiune-link-top);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    z-index: 100;
+    opacity: 0.6;
+    transition: opacity 0.5s ease;
+}
+
+.cerc-top {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background-color: var(--culoare-fundal);
+    border: var(--grosime-border-top) solid;
+    border-color: var(--culoare-principala)
+                  var(--culoare-border)
+                  var(--culoare-principala)
+                  var(--culoare-border);
+    box-shadow: inset 0 0 0.6rem var(--culoare-secundara);
+    transition: transform 0.5s ease;
+}
+
+.sageata-top {
+    position: relative;
+    font-size: 2rem;
+    line-height: 1;
+    color: var(--culoare-principala);
+    filter: blur(1px);
+    transition: filter 0.5s ease;
+}
+
+.tooltip-top {
+    position: absolute;
+    bottom: calc(100% + var(--spatiere-mica));
+    right: 0;
+    background-color: var(--culoare-principala);
+    color: var(--culoare-fundal);
+    border: 1px solid var(--culoare-border);
+    border-radius: var(--spatiere-mica);
+    padding: var(--spatiere-mica);
+    font-size: 0.85rem;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.5s ease, visibility 0.5s;
+}
+
+/* Efectul de hover al linkului de revenire */
+
+#link-top:hover {
+    opacity: 1;
+}
+
+#link-top:hover .cerc-top {
+    transform: rotate(90deg);
+}
+
+#link-top:hover .sageata-top {
+    filter: blur(0);
+}
+
+#link-top:hover .tooltip-top {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Stilizarea formulei MathML */
+
+.formula-pret {
+    font-size: 1.2rem;
+    margin: var(--spatiere-baza) 0;
+    color: var(--culoare-text);
+}
+
+.formula-pret .pret-final {
+    color: var(--culoare-principala);
+    font-weight: 700;
+    font-size: 1.15em;
+}
+
+.formula-pret .pret-initial {
+    color: var(--culoare-secundara);
+}
+
+.formula-pret .procent-reducere {
+    color: var(--culoare-highlight);
+    font-weight: 700;
+    font-style: italic;
+}
 
 #grid-pagina > section {
     overflow-wrap: break-word;
 }
-
 
 /* Layout - ecran mediu */
 
 @media screen and (max-width: 1200px) {
     html {
         font-size: 15px;
+    }
+
+    body {
+    --spatiere-laterala: 1.5rem;
     }
 
     #grid-pagina {
@@ -130,6 +429,11 @@ iframe {
         font-size: 14px;
     }
 
+    body {
+    --spatiere-laterala: 0.5rem;
+    --padding-zone: var(--spatiere-mica);
+    }
+
     #grid-pagina {
         grid-template-columns: minmax(0, 1fr);
 
@@ -149,5 +453,18 @@ iframe {
     /* Dezactivarea animatiilor */
     *, *::before, *::after {
         animation: none;
+    }
+
+    .icon-tematic.fa-bounce {
+    animation: none;
+    }
+
+    .taburi-iframe {
+    gap: calc(var(--spatiere-mica) / 2);
+    }
+
+    .taburi-iframe a {
+    padding: var(--spatiere-mica) 0.2rem;
+    font-size: 0.9rem;
     }
 }
