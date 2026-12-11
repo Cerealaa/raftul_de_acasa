@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ro">
+    <head>
+        <%- include("../fragmente/head") %>
+
+        <meta name="description" content="Descoperă povestea, misiunea și valorile librăriei Raftul de acasă.">
+        <meta name="keywords" content="Raftul de acasă, despre noi, librărie online, lectură, pasiune pentru cărți">
+
+        <title>Despre noi - Raftul de acasă</title>
+    </head>
+    <body>
+        <%- include("../fragmente/header") %>
+
+                <main id="pagina-despre">
+            <h2>Despre librăria noastră</h2>
+
+            <section id="povestea-noastra">
+                <h3>Povestea noastră</h3>
+                <p>Raftul de acasă s-a născut din pasiunea pentru cărți și din dorința de a aduce bucuria lecturii mai aproape de fiecare cititor.</p>
+                <p>Credem că fiecare carte ascunde o poveste care așteaptă să fie descoperită și că fiecare cititor merită să găsească un loc în care să se simtă acasă.</p>
+            </section>
+
+            <section id="misiunea-noastra">
+                <h3>Misiunea noastră</h3>
+                <p>Ne dorim să construim o librărie online în care experiența de cumpărături online să fie simplă, plăcută și accesibilă tuturor iubitorilor de lectură.</p>
+                <p>Prin diversitatea titlurilor și recomandările noastre, ne propunem să încurajăm lectura și descoperirea unor noi universuri literare.</p>
+            </section>
+
+            <section id="valorile-noastre">
+                <h3>Valorile noastre</h3>
+                <ul>
+                    <li>Pasiunea pentru cărți și lectură.</li>
+                    <li>Respectul față de fiecare cititor.</li>
+                    <li>Diversitatea și accesibilitatea.</li>
+                    <li>Grija pentru experiența de cumpărare.</li>
+                </ul>
+            </section>
+
+            <section id="avantaje">
+                <h3>De ce să alegi Raftul de acasă?</h3>
+
+                <dl>
+                    <dt>Varietate de cărți</dt>
+                    <dd>Titluri din numeroase genuri literare, în limba română și în limba engleză.</dd>
+
+                    <dt>Cumpărături online simple</dt>
+                    <dd>O experiență de navigare intuitivă și un proces de comandă accesibil.</dd>
+
+                    <dt>Oferte și promoții</dt>
+                    <dd>Reduceri periodice și vouchere pentru iubitorii de lectură.</dd>
+
+                    <dt>Notificări de disponibilitate</dt>
+                    <dd>Posibilitatea de a primi o notificare prin e-mail atunci când o carte revine în stoc.</dd>
+                </dl>
+            </section>
+
+            <section id="bucuria-lecturii">
+                <h3>Bucuria lecturii</h3>
+
+                <p>Uneori, tot ce avem nevoie este o carte bună, un colț liniștit și câteva momente doar pentru noi.</p>
+
+                <video id="video-lectura" controls preload="metadata"
+                    poster="/resurse/video/poster_bucuria_lecturii.webp">
+                    <source src="/resurse/video/bucuria_lecturii.mp4" type="video/mp4">
+                    <source src="/resurse/video/bucuria_lecturii.webm" type="video/webm">
+
+                    <track src="/resurse/video/subtitrari_ro.vtt"
+                        kind="subtitles" srclang="ro" label="Română" default>
+
+                    <track src="/resurse/video/subtitrari_en.vtt"
+                        kind="subtitles" srclang="en" label="English">
+
+                    Browserul tău nu permite redarea videoclipurilor HTML5.
+                </video>
+            </section>
+        </main>
+
+        <%- include("../fragmente/footer") %>
+    </body>
+</html>

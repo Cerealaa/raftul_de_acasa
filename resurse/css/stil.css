@@ -111,6 +111,27 @@ header {
     margin-bottom: var(--spatiere-baza);
 }
 
+/* Identitatea vizuală a librăriei */
+@media screen {
+    .identitate-vizuala {
+        display: flex;
+        align-items: center;
+        gap: var(--spatiere-baza);
+    }
+
+    #logo {
+        width: clamp(4rem, 10vw, 8rem);
+        height: auto;
+        flex-shrink: 0;
+        background-color: var(--culoare-fundal);
+        border-radius: var(--raza-colturi);
+    }
+
+    .identitate-vizuala hgroup {
+        min-width: 0;
+    }
+}
+
 footer {
     margin-top: var(--spatiere-baza);
 }
@@ -244,8 +265,6 @@ iframe {
 .container-tabel tbody tr:hover {
     outline-color: var(--culoare-hover-tabel);
 }
-
-/* Prevenirea depasirii zonelor de catre text */
 
 /* Stilizarea taburilor video */
 
@@ -487,5 +506,171 @@ iframe {
     .taburi-iframe a {
     padding: var(--spatiere-mica) 0.2rem;
     font-size: 0.9rem;
+    }
+}
+
+/* Stilizarea paginilor de eroare */
+#pagina-eroare {
+    padding: var(--spatiere-mare) 0;
+}
+
+#mesaj-eroare {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spatiere-baza);
+    text-align: center;
+}
+
+#mesaj-eroare h2 {
+    color: var(--culoare-principala);
+}
+
+#imagine-eroare {
+    width: 100%;
+    max-width: 350px;
+    min-width: 0;
+    height: auto;
+    border-radius: var(--raza-colturi);
+}
+
+#mesaj-eroare p {
+    max-width: 40rem;
+}
+
+#link-acasa {
+    display: inline-block;
+    padding: var(--spatiere-mica) var(--spatiere-baza);
+    background-color: var(--culoare-principala);
+    color: var(--culoare-fundal);
+    border-radius: var(--raza-colturi);
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+#link-acasa:hover {
+    background-color: var(--culoare-secundara);
+}
+
+/* Stilizarea paginii Despre noi */
+#pagina-despre {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spatiere-baza);
+    max-width: 80rem;
+    margin: var(--spatiere-mare) auto;
+}
+
+#pagina-despre > h2 {
+    grid-column: 1 / -1;
+    text-align: center;
+}
+
+#pagina-despre > section {
+    min-width: 0;
+    padding: var(--padding-zone);
+    background-color: var(--culoare-fundal);
+    border: 1px solid var(--culoare-border);
+    border-radius: var(--raza-colturi);
+    box-shadow: var(--umbra-zone);
+}
+
+#pagina-despre h3 {
+    color: var(--culoare-highlight);
+    margin-bottom: var(--spatiere-mica);
+}
+
+#pagina-despre #bucuria-lecturii {
+    grid-column: 1 / -1;
+    text-align: center;
+}
+
+/* Adaptarea paginii Despre noi la ecrane mici */
+@media screen and (max-width: 700px) {
+    #pagina-despre {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Stilizarea videoclipului din pagina Despre noi */
+#video-lectura {
+    display: block;
+    width: 80%;
+    min-width: min(100%, 15rem);
+    max-width: 50rem;
+    height: auto;
+    margin: var(--spatiere-baza) auto 0;
+    border-radius: var(--raza-colturi);
+    box-shadow: var(--umbra-zone);
+}
+
+/* Stilizarea subtitrărilor videoclipului */
+#video-lectura::cue {
+    background-color: var(--culoare-fundal);
+    color: var(--culoare-text);
+}
+
+/* Adaptarea videoclipului la ecrane mici */
+@media screen and (max-width: 700px) {
+    #video-lectura {
+        width: 100%;
+    }
+
+    #video-lectura::cue {
+        font-size: 0.9rem;
+    }
+}
+
+/* Stilizarea linkurilor vizitate */
+#grid-pagina a:visited,
+#pagina-despre a:visited {
+    color: var(--culoare-secundara);
+}
+
+/* Simbolul pentru linkurile externe */
+a[href^="http"]::before {
+    content: "⮳";
+    font-size: 1.5em;
+    margin-right: 0.25em;
+}
+
+/* Schimbarea culorii simbolului la hover */
+a[href^="http"]:hover::before {
+    color: var(--culoare-border);
+}
+
+/* Efectul de gradient radial pentru linkurile din conținut */
+main a {
+    background-image: radial-gradient(
+        var(--culoare-border) 0%,
+        var(--culoare-border) 40%,
+        transparent 80%,
+        transparent 100%
+    );
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 0% 0%;
+    transition: background-size 0.4s ease;
+}
+
+main a:hover {
+    background-size: 100% 100%;
+}
+
+/* Chenarul linkurilor la apăsare */
+a:active {
+    border: 1px solid currentColor;
+}
+
+/* Adaptarea simbolurilor din taburi la ecrane mici */
+@media screen and (max-width: 500px) {
+    .taburi-iframe a {
+        flex-direction: column;
+        gap: 0.25em;
+    }
+
+    .taburi-iframe a[href^="http"]::before {
+        margin-right: 0;
     }
 }

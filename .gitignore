@@ -24,3 +24,9 @@ Desktop.ini
 
 # Fragmente de cod pentru referinta
 /.txt
+
+# Directoare generate automat de server
+/temp/
+/logs/
+/backup/
+/fisiere_uploadate/

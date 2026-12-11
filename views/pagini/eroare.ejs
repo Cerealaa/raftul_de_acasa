@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ro">
+    <head>
+        <%- include("../fragmente/head") %>
+
+        <meta name="robots" content="noindex">
+
+        <title><%= titlu %> - Raftul de acasă</title>
+    </head>
+    <body>
+        <%- include("../fragmente/header") %>
+
+        <main id="pagina-eroare">
+            <section id="mesaj-eroare">
+                <h2><%= titlu %></h2>
+
+                <img src="<%= imagine %>" alt="Ilustrație asociată erorii" id="imagine-eroare">
+
+                <p><%= text %></p>
+
+                <a href="/" id="link-acasa">
+                    <i class="fa-solid fa-house" aria-hidden="true"></i>
+                    Înapoi la pagina principală
+                </a>
+            </section>
+        </main>
+
+        <%- include("../fragmente/footer") %>
+    </body>
+</html>

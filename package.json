@@ -1,7 +1,7 @@
 {
   "name": "raftul_de_acasa",
   "version": "1.0.0",
-  "description": "",
+  "description": "Raftul de acasă - librărie online dedicată iubitorilor de lectură, cu noutăți editoriale, bestselleruri și recomandări de cărți.",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
@@ -10,8 +10,16 @@
     "type": "git",
     "url": "git+https://github.com/Cerealaa/raftul_de_acasa.git"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "Raftul de acasă",
+    "librărie online",
+    "lectură",
+    "cumpărături online",
+    "noutăți editoriale",
+    "bestselleruri",
+    "recomandări de cărți"
+  ],
+  "author": "Teodora Cristina Petroaica",
   "license": "ISC",
   "type": "commonjs",
   "bugs": {
@@ -20,5 +28,9 @@
   "homepage": "https://github.com/Cerealaa/raftul_de_acasa#readme",
   "devDependencies": {
     "sass": "^1.108.2"
+  },
+  "dependencies": {
+    "ejs": "^7.0.2",
+    "express": "^5.3.0"
   }
 }

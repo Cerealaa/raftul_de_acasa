@@ -2,97 +2,16 @@
 <html lang="ro">
 
     <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="author" content="Teodora Cristina Petroaica">
+        <%- include("../fragmente/head") %>
+
         <meta name="description" content="Raftul de acasă - locul unde fiecare carte își găsește cititorul, iar fiecare cititor se simte acasă. Descoperă povești, noutăți editoriale și recomandări de lectură.">
-        <meta name="keywords" content="Raftul de Acasa, librărie online, lectură, cumpărături online, noutăți editoriale, bestselleruri, recomandări de cărți">
-        
+        <meta name="keywords" content="Raftul de acasă, librărie online, lectură, cumpărături online, noutăți editoriale, bestselleruri, recomandări de cărți">
+
         <title>Raftul de acasă - Librărie online</title>
-
-        <link rel="icon" type="image/png" href="./resurse/ico/favicon-96x96.png" sizes="96x96">
-        <link rel="icon" type="image/svg+xml" href="./resurse/ico/favicon.svg">
-        <link rel="shortcut icon" href="./resurse/ico/favicon.ico">
-        <link rel="apple-touch-icon" sizes="180x180" href="./resurse/ico/apple-touch-icon.png">
-        <meta name="apple-mobile-web-app-title" content="Raftul de acasă">
-        <link rel="manifest" href="./resurse/ico/site.webmanifest">
-        <meta name="msapplication-TileColor" content="#FAF7F0">
-
-        <!-- Google Fonts -->
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Open+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-
-        <link rel="stylesheet" href="./resurse/css/reset.css">
-        <link rel="stylesheet" href="./resurse/css/stil.css">
-        <link rel="stylesheet" href="./resurse/css/meniu.css">
-        <link rel="stylesheet" href="./resurse/css/printare.css" media="print">
-
-        <!-- Font Awesome -->
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
-
     </head>
 
     <body>
-        <header id="inceput">
-            <hgroup>
-                <h1> Raftul de acasă</h1>
-                <p>Locul unde fiecare carte își găsește cititorul, iar fiecare cititor se simte acasă.</p>
-            </hgroup>
-                        <nav id="meniu-navigare">
-                <input type="checkbox" id="comutator-meniu" aria-label="Deschide sau închide meniul">
-                <label for="comutator-meniu" id="hamburger">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </label>
-                <ul class="meniu-principal">
-                    <li>
-                        <a href="./index.html" aria-label="Acasă">
-                            <i class="fa-regular fa-house" aria-hidden="true"></i>
-                            <span class="text-meniu">Acasă</span></a>
-                        <input type="checkbox" id="comutator-acasa" class="comutator-submeniu" aria-label="Deschide sau închide submeniul Acasă">
-                        <label for="comutator-acasa" class="buton-submeniu">
-                            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
-                        </label>
-                        <ul class="submeniu">
-                            <li><a href="#bun-venit">Bun venit</a></li>
-                            <li><a href="#noutati">Noutăți editoriale</a></li>
-                            <li><a href="#bestselleruri">Bestselleruri</a></li>
-                            <li><a href="#recomandari">Recomandări de cărți</a></li>
-                            <li><a href="#oferte">Oferte și promoții</a></li>
-                            <li><a href="#evenimente">Evenimente</a></li>
-                            <li><a href="#despre">Despre noi</a></li>
-                            <li><a href="#contact">Contact</a></li>
-                        </ul>
-                    </li>
-                    <li>
-                        <a href="./catalog.html" aria-label="Catalog">
-                            <i class="fa-solid fa-book" aria-hidden="true"></i>
-                            <span class="text-meniu">Catalog</span></a>
-                    </li>
-                    <li>
-                        <a href="./cos.html" aria-label="Coș">
-                            <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
-                            <span class="text-meniu">Coș</span></a>
-                    </li>
-                    <li>
-                        <a href="./cont.html" aria-label="Contul meu">
-                            <i class="fa-regular fa-user" aria-hidden="true"></i>
-                            <span class="text-meniu">Contul meu</span></a>
-                        <input type="checkbox" id="comutator-cont" class="comutator-submeniu" aria-label="Deschide sau închide submeniul Contul meu">
-                        <label for="comutator-cont" class="buton-submeniu">
-                            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
-                        </label>
-                        <ul class="submeniu">
-                            <li><a href="./profil.html">Profilul meu</a></li>
-                            <li><a href="./comenzi.html">Comenzile mele</a></li>
-                            <li><a href="./vouchere.html">Voucherele mele</a></li>
-                        </ul>
-                    </li>
-                </ul>
-            </nav>
-        </header>
+        <%- include("../fragmente/header") %>
 
         <main id="grid-pagina">
             <section id= "bun-venit">
@@ -101,16 +20,16 @@
                 <p>Descoperă cele mai recente <b>noutăți editoriale</b>, <b>bestselleruri</b> și <b>recomandări de cărți</b>, atent alese pentru a transforma fiecare moment de lectură într-o <em>experiență deosebită</em>.</p>
                 
                 <figure>
-                    <a href="./resurse/imagini/biblioteca_original.webp">
+                    <a href="/resurse/imagini/biblioteca_original.webp">
                         <picture>
-                            <source srcset="./resurse/imagini/biblioteca_200x200.jpg" media="(max-width:700px)">
-                            <source srcset="./resurse/imagini/biblioteca_400x300.jpg" media="(max-width:1200px)">
-                            <img src="./resurse/imagini/biblioteca_640x360.jpg" alt="Colț de lectură cu o canapea confortabilă, rafturi pline de cărți și lumină caldă" title="Atmosfera Raftul de acasă">
+                            <source srcset="/resurse/imagini/biblioteca_200x200.jpg" media="(max-width:700px)">
+                            <source srcset="/resurse/imagini/biblioteca_400x300.jpg" media="(max-width:1200px)">
+                            <img src="/resurse/imagini/biblioteca_640x360.jpg" alt="Colț de lectură cu o canapea confortabilă, rafturi pline de cărți și lumină caldă" title="Atmosfera Raftul de acasă">
                         </picture>
                     </a>
                     <figcaption>Un colț de lectură în care fiecare poveste te face să te simți acasă.</figcaption>
                 </figure>
-                <p class="ascuns-la-printare"><a href="./resurse/imagini/biblioteca_original.webp" download="raftul_de_acasa_colt_de_lectura.webp">Descarcă imaginea colțului de lectură</a></p>
+                <p class="ascuns-la-printare"><a href="/resurse/imagini/biblioteca_original.webp" download="raftul_de_acasa_colt_de_lectura.webp">Descarcă imaginea colțului de lectură</a></p>
             </section>
 
             <section id="noutati">
@@ -294,33 +213,30 @@
 
             <section id="despre">
                 <h2>Despre librăria noastră</h2>
-                <section id="povestea-noastra">
-                    <h3>Povestea noastră</h3>
-                    <p>Raftul de acasă s-a născut din pasiunea pentru cărți și din dorința de a aduce bucuria lecturii mai aproape de fiecare cititor.</p>
-                </section>
 
-                <section id="misiunea-noastra">
-                    <h3>Misiunea noastră</h3>
-                    <p>Ne dorim să construim o librărie online în care experiența de cumpărături online să fie simplă, plăcută și accesibilă tuturor iubitorilor de lectură.</p>
-                </section>
+                <p>Raftul de acasă s-a născut din pasiunea pentru cărți și din dorința de a aduce bucuria lecturii mai aproape de fiecare cititor.</p>
 
                 <section id="avantaje">
-                    <h3>De ce să alegi Raftul de acasă?</h3>
+                    <h3>Ce îți oferim?</h3>
 
                     <dl>
                         <dt>Varietate de cărți</dt>
-                        <dd>Titluri din numeroase genuri literare, în limba română și în limba engleză.</dd>
+                        <dd>Cărți în limba română și în limba engleză.</dd>
 
                         <dt>Cumpărături online simple</dt>
-                        <dd>O experiență de navigare intuitivă și un proces de comandă accesibil.</dd>
+                        <dd>Navigare intuitivă și comenzi accesibile.</dd>
 
                         <dt>Oferte și promoții</dt>
-                        <dd>Reduceri periodice și vouchere pentru iubitorii de lectură.</dd>
+                        <dd>Reduceri periodice și vouchere.</dd>
 
                         <dt>Notificări de disponibilitate</dt>
-                        <dd>Posibilitatea de a primi o notificare prin e-mail atunci când o carte revine în stoc.</dd>
+                        <dd>Alerte prin e-mail pentru cărțile care revin în stoc.</dd>
                     </dl>
                 </section>
+
+                <p>
+                    <a href="/despre">Descoperă povestea noastră</a>
+                </p>
             </section>
 
             <section id="intrebari-frecvente">
@@ -349,37 +265,8 @@
 
         </main>
 
-        <footer id="contact">
-            <address>
-                <b>Date de contact - Raftul de acasă</b>
-                <br>
-                Telefon: <a href="tel:+40754272743">07LIBRARIE (0754 272 743)</a>
-                <br>
-                Adresă: <a href="https://www.google.com/maps/search/?api=1&amp;query=Facultatea+de+Matematica+si+Informatica+Universitatea+din+Bucuresti" target="_blank" rel="noopener">Strada Poveștilor, nr. 12, București</a>
-                <br>
-                E-mail: <a href="mailto:contact@raftuldeacasa.librarie.ro">contact@raftuldeacasa.librarie.ro</a>
-                <br>
-                WhatsApp: <a href="https://wa.me/40754272743" target="_blank" rel="noopener">Contactează-ne pe WhatsApp</a>
-            </address>
+        <%- include("../fragmente/footer") %>
 
-            <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3505.4631031824083!2d26.0995867!3d44.4355355!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40b1ff472f47f047%3A0x493984726f0235f9!2sFaculty%20of%20Mathematics%20and%20Computer%20Science!5e1!3m2!1sen!2sro!4v1796394665584!5m2!1sen!2sro"
-                width="600" height="450" title="Harta Facultății de Matematică și Informatică" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin">
-            </iframe>
-
-            <a href="#inceput" id="link-top" aria-label="Înapoi la începutul paginii">
-                <span class="cerc-top"></span>
-                <span class="sageata-top" aria-hidden="true">&#8593;</span>
-                <span class="tooltip-top">Înapoi la începutul paginii</span>
-            </a>
-
-            <p><small>&copy; 2026 Raftul de acasă. Toate drepturile rezervate.
-                    <br>
-                    Site creat la data de <time datetime="2026-12-01">1 decembrie 2026</time>.</small></p>
-
-            <p id="banner-printare">Acesta este un proiect școlar</p>
-
-        </footer>
     </body>
 
 </html>
