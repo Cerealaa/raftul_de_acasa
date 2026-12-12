@@ -1,41 +1,165 @@
 {
-	"cale_galerie":"resurse/imagini/galerie",
-	"imagini": [
-		{
-			"fisier":"briose-frisca.png",
-			"descriere":"Brioșe",
-			"luni":["martie","februarie","noiembrie","aprilie", "decembrie","octombrie"]
-		},
-		{
-			"fisier":"clatite.png",
-			"descriere":"Clătite cu dulceață",
-			"luni":["ianuarie","februarie","iunie","octombrie"]
-			
-		},
-		{
-			"fisier":"gogosi.png",
-			"descriere":"Gogoși glazurate",
-			"luni":["ianuarie","noiembrie","iunie","martie","aprilie"]
-		},
-		{
-			"fisier":"tort-scortisoara.png",
-			"descriere":"Tort cu scorțisoară",
-			
-			"luni":["noiembrie","aprilie", "decembrie"]
-		},
-		{
-			"fisier":"prajitura-ciocolata.png",
-			"descriere":"Prăjitură cu ciocolată",
-			
-			"luni":["noiembrie","aprilie", "decembrie","octombrie"]
-		},
-		{
-			"fisier":"tarta-afine.png",
-			"descriere":"Tartă cu afine"
-		},
-		{
-			"fisier":"tort-trandafiri.png",
-			"descriere":"Tort special"
-		}
-	]
+    "cale_galerie": "/resurse/imagini/galerie",
+    "imagini": [
+        {
+            "cale_relativa": "libraria_fermecata.webp",
+            "nume_imag": "Librăria fermecată",
+            "alternativ": "O librărie primitoare, luminată de razele soarelui.",
+            "descriere_imag": "Un loc fermecător în care fiecare raft ascunde o poveste.",
+            "intervale_ore": [[8, 17], [20, 23]],
+            "atribuire": {
+                "autor": "TyliJura",
+                "sursa": "https://pixabay.com/illustrations/bookstore-books-children-sunlight-9025582/",
+                "licenta": "Pixabay Content License",
+                "link_licenta": "https://pixabay.com/service/license-summary/"
+            }
+        },
+        {
+            "cale_relativa": "printre_rafturi.webp",
+            "nume_imag": "Printre rafturi",
+            "alternativ": "O librărie cu numeroase cărți și lumină caldă.",
+            "descriere_imag": "Bucuria descoperirii unor povești noi printre rafturile cu cărți.",
+            "intervale_ore": [[9, 18], [0, 5]],
+            "atribuire": {
+                "autor": "TyliJura",
+                "sursa": "https://pixabay.com/illustrations/bookstore-books-children-sunlight-9025578/",
+                "licenta": "Pixabay Content License",
+                "link_licenta": "https://pixabay.com/service/license-summary/"
+            }
+        },
+        {
+            "cale_relativa": "cafea_si_carti.webp",
+            "nume_imag": "Cafea și cărți",
+            "alternativ": "Cafea și cărți într-un decor primitor.",
+            "descriere_imag": "O combinație perfectă pentru câteva momente de relaxare.",
+            "intervale_ore": [[6, 12], [14, 17]],
+            "atribuire": {
+                "autor": "t_watanabe",
+                "sursa": "https://pixabay.com/photos/siphon-coffee-books-store-cup-3956568/",
+                "licenta": "Pixabay Content License",
+                "link_licenta": "https://pixabay.com/service/license-summary/"
+            }
+        },
+        {
+            "cale_relativa": "pisica_cititoare.webp",
+            "nume_imag": "Pisica cititoare",
+            "alternativ": "O pisică înconjurată de cărți.",
+            "descriere_imag": "Un companion blănos pentru momentele petrecute în lumea poveștilor.",
+            "intervale_ore": [[0, 23]],
+            "atribuire": {
+                "autor": "Filtrovany_Fotographer",
+                "sursa": "https://pixabay.com/photos/cat-books-animals-nature-fur-4239897/",
+                "licenta": "Pixabay Content License",
+                "link_licenta": "https://pixabay.com/service/license-summary/"
+            }
+        },
+        {
+            "cale_relativa": "biblioteca_de_poveste.webp",
+            "nume_imag": "Biblioteca de poveste",
+            "alternativ": "O ilustrație a unei biblioteci pline de cărți.",
+            "descriere_imag": "O bibliotecă desprinsă parcă din paginile unui roman.",
+            "intervale_ore": [[0, 8], [16, 23]],
+            "atribuire": {
+                "autor": "lidago",
+                "sursa": "https://pixabay.com/illustrations/ai-generated-library-books-8154058/",
+                "licenta": "Pixabay Content License",
+                "link_licenta": "https://pixabay.com/service/license-summary/"
+            }
+        },
+        {
+            "cale_relativa": "libraria_linistita.webp",
+            "nume_imag": "Librăria liniștită",
+            "alternativ": "O librărie aflată pe o stradă liniștită.",
+            "descriere_imag": "Un refugiu pentru iubitorii de cărți, departe de agitația cotidiană.",
+            "intervale_ore": [[6, 18]],
+            "atribuire": {
+                "autor": "edirain",
+                "sursa": "https://pixabay.com/photos/book-quiet-one-way-street-bookstore-809887/",
+                "licenta": "Pixabay Content License",
+                "link_licenta": "https://pixabay.com/service/license-summary/"
+            }
+        },
+        {
+            "cale_relativa": "refugiul_cititorului.webp",
+            "nume_imag": "Refugiul cititorului",
+            "alternativ": "Un colț de lectură cu fotoliu și cărți.",
+            "descriere_imag": "Locul ideal în care timpul pare să se oprească pentru o poveste bună.",
+            "intervale_ore": [[0, 7], [15, 23]],
+            "atribuire": {
+                "autor": "AhmedAlMaslamani",
+                "sursa": "https://pixabay.com/illustrations/library-reading-nook-armchair-books-10529256/",
+                "licenta": "Pixabay Content License",
+                "link_licenta": "https://pixabay.com/service/license-summary/"
+            }
+        },
+        {
+            "cale_relativa": "magia_iernii.webp",
+            "nume_imag": "Magia iernii",
+            "alternativ": "Un glob decorativ într-un decor de iarnă.",
+            "descriere_imag": "Farmecul sărbătorilor și atmosfera caldă a poveștilor de iarnă.",
+            "intervale_ore": [[0, 23]],
+            "atribuire": {
+                "autor": "Melody_ART",
+                "sursa": "https://pixabay.com/illustrations/christmas-ornament-snow-globe-9284987/",
+                "licenta": "Pixabay Content License",
+                "link_licenta": "https://pixabay.com/service/license-summary/"
+            }
+        },
+        {
+            "cale_relativa": "libraria_de_poveste.webp",
+            "nume_imag": "Librăria de poveste",
+            "alternativ": "O ilustrație a unei librării cu numeroase cărți.",
+            "descriere_imag": "O invitație de a descoperi lumi noi, ascunse între copertele cărților.",
+            "intervale_ore": [[10, 23]],
+            "atribuire": {
+                "autor": "pedroml",
+                "sursa": "https://pixabay.com/illustrations/ai-generated-bookstore-books-store-8538628/",
+                "licenta": "Pixabay Content License",
+                "link_licenta": "https://pixabay.com/service/license-summary/"
+            }
+        },
+        {
+            "cale_relativa": "aroma_diminetii.webp",
+            "nume_imag": "Aroma dimineții",
+            "alternativ": "O ceașcă de cappuccino.",
+            "descriere_imag": "Începutul perfect al unei zile dedicate lecturii.",
+            "intervale_ore": [[6, 11], [13, 16]],
+            "atribuire": {
+                "autor": "BayzidIslam",
+                "sursa": "https://pixabay.com/photos/coffee-cup-coffee-cup-cappuccino-6984075/",
+                "licenta": "Pixabay Content License",
+                "link_licenta": "https://pixabay.com/service/license-summary/"
+            }
+        },
+        {
+            "cale_relativa": "lectura_la_fereastra.webp",
+            "nume_imag": "Lectură la fereastră",
+            "alternativ": "O persoană citește o carte și savurează o cafea lângă fereastră.",
+            "descriere_imag": "Un moment liniștit de lectură în lumina naturală a ferestrei.",
+            "intervale_ore": [[7, 17]],
+            "atribuire": {
+                "autor": "Nenad Stojkovic",
+                "titlu_original": "Enjoying a warm drink while reading a classic book in a cozy setting during a quiet afternoon",
+                "sursa": "https://www.flickr.com/photos/202846129@N03/54566623586/",
+                "licenta": "CC BY 2.0",
+                "link_licenta": "https://creativecommons.org/licenses/by/2.0/",
+                "modificari": "Decupare, redimensionare și conversie în format WebP."
+            }
+        },
+        {
+            "cale_relativa": "ragaz_printre_pagini.webp",
+            "nume_imag": "Răgaz printre pagini",
+            "alternativ": "O persoană ține o ceașcă de cafea deasupra unei cărți deschise.",
+            "descriere_imag": "Câteva clipe de liniște, alături de o carte și o băutură caldă.",
+            "intervale_ore": [[0, 23]],
+            "atribuire": {
+                "autor": "Nenad Stojkovic",
+                "titlu_original": "Person enjoys reading a book while sipping coffee in a cozy indoor setting on a leisurely afternoon",
+                "sursa": "https://www.flickr.com/photos/202846129@N03/54581937478/",
+                "licenta": "CC BY 2.0",
+                "link_licenta": "https://creativecommons.org/licenses/by/2.0/",
+                "modificari": "Decupare, redimensionare și conversie în format WebP."
+            }
+        }
+    ]
 }

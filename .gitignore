@@ -30,3 +30,7 @@ Desktop.ini
 /logs/
 /backup/
 /fisiere_uploadate/
+
+# Variantele generate automat ale imaginilor din galerie
+/resurse/imagini/galerie/imagini_medii/
+/resurse/imagini/galerie/imagini_mici/

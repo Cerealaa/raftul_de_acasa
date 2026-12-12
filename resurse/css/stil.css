@@ -44,7 +44,8 @@ h1, h2, h3, h4, h5, h6 {
         "z1 z1 z1 z1 z1 z1 z1 z1"
         "z2 z2 z2 z2 z8 z8 z8 z8"
         "z5 z5 z6 z6 z8 z8 z8 z8"
-        "z4 z4 z4 z3 z3 z3 z7 z7";
+        "z4 z4 z4 z3 z3 z3 z7 z7"
+        "z9 z9 z9 z9 z9 z9 z9 z9";
 
     gap: var(--spatiere-baza);
 }
@@ -82,6 +83,10 @@ h1, h2, h3, h4, h5, h6 {
 
 #recomandari {
     grid-area: z8;
+}
+
+#galerie-statica {
+    grid-area: z9;
 }
 
 /* Delimitarea zonelor gridului */
@@ -146,7 +151,7 @@ footer {
     color: var(--culoare-highlight);
 }
 
-#grid-pagina a {
+#grid-pagina a:not(.btn) {
     color: var(--culoare-highlight);
 }
 
@@ -456,7 +461,8 @@ iframe {
             "z5 z6"
             "z8 z8"
             "z4 z3"
-            "z7 z7";
+            "z7 z7"
+            "z9 z9";
 
         gap: var(--spatiere-mica);
     }
@@ -485,7 +491,8 @@ iframe {
             "z2"
             "z3"
             "z4"
-            "z7";
+            "z7"
+            "z9";
 
         gap: calc(var(--spatiere-mica) / 2);
     }
@@ -539,18 +546,7 @@ iframe {
 }
 
 #link-acasa {
-    display: inline-block;
-    padding: var(--spatiere-mica) var(--spatiere-baza);
-    background-color: var(--culoare-principala);
-    color: var(--culoare-fundal);
-    border-radius: var(--raza-colturi);
-    text-decoration: none;
     font-weight: 600;
-    transition: background-color 0.3s;
-}
-
-#link-acasa:hover {
-    background-color: var(--culoare-secundara);
 }
 
 /* Stilizarea paginii Despre noi */
@@ -623,8 +619,8 @@ iframe {
 }
 
 /* Stilizarea linkurilor vizitate */
-#grid-pagina a:visited,
-#pagina-despre a:visited {
+#grid-pagina a:not(.btn):visited,
+#pagina-despre a:not(.btn):visited {
     color: var(--culoare-secundara);
 }
 
@@ -641,7 +637,7 @@ a[href^="http"]:hover::before {
 }
 
 /* Efectul de gradient radial pentru linkurile din conținut */
-main a {
+main a:not(.btn) {
     background-image: radial-gradient(
         var(--culoare-border) 0%,
         var(--culoare-border) 40%,
@@ -654,12 +650,12 @@ main a {
     transition: background-size 0.4s ease;
 }
 
-main a:hover {
+main a:not(.btn):hover {
     background-size: 100% 100%;
 }
 
 /* Chenarul linkurilor la apăsare */
-a:active {
+a:not(.btn):active {
     border: 1px solid currentColor;
 }
 
@@ -672,5 +668,209 @@ a:active {
 
     .taburi-iframe a[href^="http"]::before {
         margin-right: 0;
+    }
+}
+
+/* Separator cu extremități triunghiulare */
+.separator-triunghiular {
+    grid-column: 1 / -1;
+    position: relative;
+    width: 100%;
+    height: 2px;
+    margin: var(--spatiere-baza) 0;
+    border: none;
+    opacity: 1;
+    overflow: visible;
+    background-color: var(--culoare-principala);
+}
+
+.separator-triunghiular::before,
+.separator-triunghiular::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1.5rem;
+    height: 0.6rem;
+    background-color: var(--culoare-highlight);
+}
+
+.separator-triunghiular::before {
+    left: 0;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.separator-triunghiular::after {
+    right: 0;
+    clip-path: polygon(100% 0, 0 50%, 100% 100%);
+}
+
+/* Efectul duotone */
+.imagine-duotone {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    max-width: 30rem;
+    aspect-ratio: 4 / 3;
+    margin: var(--spatiere-baza) auto;
+    background-image: url("../imagini/galerie/libraria_fermecata.webp");
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+    border-radius: var(--raza-colturi);
+    filter: grayscale(0%);
+    transition: filter 1.2s ease;
+}
+
+.imagine-duotone::before,
+.imagine-duotone::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.imagine-duotone::before {
+    background-color: var(--culoare-principala);
+    mix-blend-mode: color;
+}
+
+.imagine-duotone::after {
+    background-color: #D2A582;
+    mix-blend-mode: soft-light;
+}
+
+.imagine-duotone:hover {
+    filter: grayscale(100%);
+}
+
+/* Efectul de reflexie a textului */
+.container-reflexie {
+    text-align: center;
+    padding: var(--spatiere-mare) 0;
+}
+
+.text-reflexie {
+    position: relative;
+    display: inline-block;
+    font-family: var(--font-titluri);
+    font-size: clamp(1.5rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--culoare-principala);
+    margin: 0 0 2rem;
+}
+
+.text-reflexie::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 80%;
+    left: -0.05em;
+    width: 100%;
+    transform-origin: top center;
+    transform: skewX(45deg) scaleY(-0.45) translateY(-100%);
+    opacity: 0.6;
+    mask-image:
+        repeating-radial-gradient(
+            ellipse at 50% 100%,
+            black calc(0px + var(--deplasare-unda)),
+            black calc(4px + var(--deplasare-unda)),
+            transparent calc(7px + var(--deplasare-unda)),
+            black calc(10px + var(--deplasare-unda))
+        ),
+        repeating-linear-gradient(
+            to top,
+            black 0%,
+            rgba(0, 0, 0, 0.3) 100%
+        );
+    mask-composite: intersect;
+    filter: blur(0.6px);
+}
+
+@property --deplasare-unda {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+}
+
+/* Animarea ondulațiilor reflexiei */
+@keyframes ondulatii-reflexie {
+    from {
+        --deplasare-unda: 0px;
+    }
+
+    to {
+        --deplasare-unda: 10px;
+    }
+}
+
+.text-reflexie:hover::after {
+    animation: ondulatii-reflexie 0.8s linear infinite;
+}
+
+/* Afișarea textului pe coloane */
+.text-coloane {
+    column-count: 2;
+    column-gap: var(--spatiere-mare);
+    column-rule: 2px solid var(--culoare-highlight);
+}
+
+/* Adaptarea textului pe coloane pentru ecranele medii și mici */
+@media screen and (max-width: 1200px) {
+    .text-coloane {
+        column-count: 1;
+    }
+}
+
+/* Personalizarea selecției textului */
+::selection {
+    background-color: var(--culoare-principala);
+    color: var(--culoare-fundal);
+}
+
+/* Anunțul promoțional animat */
+.anunt-promotional {
+    width: 100%;
+    overflow: hidden;
+    background-color: var(--culoare-secundara);
+    color: var(--culoare-fundal);
+    border-radius: var(--raza-colturi);
+    padding: var(--spatiere-mica) 0;
+    margin-bottom: var(--spatiere-baza);
+}
+
+.anunt-promotional p {
+    width: max-content;
+    white-space: nowrap;
+    margin: 0;
+    padding-left: 100%;
+    font-weight: 600;
+    animation: deplasare-anunt 15s linear infinite;
+}
+
+/* Deplasarea recurentă a anunțului */
+@keyframes deplasare-anunt {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-100%);
+    }
+}
+
+/* Oprirea temporară a animației la hover */
+.anunt-promotional:hover p {
+    animation-play-state: paused;
+}
+
+/* Adaptarea anunțului pentru utilizatorii care preferă mișcare redusă */
+@media (prefers-reduced-motion: reduce) {
+    .anunt-promotional p {
+        animation: none;
+        transform: none;
+        width: auto;
+        white-space: normal;
+        padding: 0 var(--spatiere-mica);
+        text-align: center;
     }
 }

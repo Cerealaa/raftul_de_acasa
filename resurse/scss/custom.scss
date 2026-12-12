@@ -1,0 +1,53 @@
+/* Personalizarea variabilelor Bootstrap */
+
+/* Schema cromatică */
+$primary: #344020;
+$secondary: #656F36;
+$body-bg: #FAF7F0;
+$body-color: #2D3719;
+$link-color: #965B2F;
+$border-color: #D3C5A2;
+
+/* Pragurile responsive */
+$grid-breakpoints: (
+    xs: 0,
+    sm: 576px,
+    md: 701px,
+    lg: 1201px,
+    xl: 1300px,
+    xxl: 1400px
+);
+
+/* Dimensiunile maxime ale containerelor */
+$container-max-widths: (
+    sm: 540px,
+    md: 660px,
+    lg: 1140px,
+    xl: 1240px,
+    xxl: 1320px
+);
+
+/* Razele colțurilor */
+$border-radius: 0.75rem;
+$border-radius-sm: 0.5rem;
+$border-radius-lg: 1rem;
+$border-radius-xl: 1.25rem;
+
+/* Familiile de fonturi */
+$font-family-sans-serif: "Open Sans", Arial, sans-serif;
+$font-family-base: $font-family-sans-serif;
+$headings-font-family: "Lora", Georgia, serif;
+
+/* Dimensiunile titlurilor */
+$h1-font-size: 2.25rem;
+$h2-font-size: 1.85rem;
+$h3-font-size: 1.5rem;
+$h4-font-size: 1.3rem;
+$h5-font-size: 1.15rem;
+$h6-font-size: 1.05rem;
+
+/* Pragul redimensionării responsive a fonturilor */
+$rfs-breakpoint: 1201px;
+
+/* Importarea stilurilor Bootstrap */
+@import "bootstrap/scss/bootstrap";

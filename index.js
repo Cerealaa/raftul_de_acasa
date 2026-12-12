@@ -2,6 +2,8 @@
 const express = require("express");
 const path = require("path");
 const fs = require("fs");
+const sass = require("sass");
+const sharp = require("sharp");
 
 /* Crearea aplicației Express */
 const app = express();
@@ -12,8 +14,14 @@ const port = 8080;
 /* Obiectul global al aplicației */
 const obGlobal = {
     obErori: null,
-    mentenanta: false
+    mentenanta: false,
+    folderScss: path.join(__dirname, "resurse", "scss"),
+    folderCss: path.join(__dirname, "resurse", "css"),
+    obGalerie: null
 };
+
+// console.log(obGlobal.folderScss);
+// console.log(obGlobal.folderCss);
 
 /* Inițializarea informațiilor despre erori */
 function initErori() {
@@ -37,6 +45,149 @@ function initErori() {
 initErori();
 
 // console.log(obGlobal.obErori);
+
+/* Inițializarea informațiilor despre galerie */
+function initGalerie() {
+    const caleJson = path.join(__dirname, "resurse", "json", "galerie.json");
+    const continut = fs.readFileSync(caleJson, "utf8");
+
+    obGlobal.obGalerie = JSON.parse(continut);
+
+    const folderGalerie = path.join(__dirname, obGlobal.obGalerie.cale_galerie);
+
+    if (!fs.existsSync(folderGalerie) || !fs.statSync(folderGalerie).isDirectory()) {
+        console.error("Directorul galeriei nu există sau nu este valid:", folderGalerie);
+        return;
+    }
+
+    for (let imagine of obGlobal.obGalerie.imagini) {
+        const caleImagine = path.join(folderGalerie, imagine.cale_relativa);
+
+        if (!fs.existsSync(caleImagine) || !fs.statSync(caleImagine).isFile()) {
+            console.error("Imaginea galeriei lipsește sau nu este un fișier:", caleImagine);
+        }
+    }
+}
+
+initGalerie();
+
+// console.log(obGlobal.obGalerie.cale_galerie);
+// console.log(obGlobal.obGalerie.imagini.length);
+
+/* Generarea variantelor redimensionate ale imaginilor */
+async function genereazaImagini(imagine) {
+    try {
+        const folderGalerie = path.join(__dirname, obGlobal.obGalerie.cale_galerie);
+
+        const folderMedii = path.join(folderGalerie, "imagini_medii");
+        const folderMici = path.join(folderGalerie, "imagini_mici");
+
+        fs.mkdirSync(folderMedii, { recursive: true });
+        fs.mkdirSync(folderMici, { recursive: true });
+
+        const caleOriginala = path.join(folderGalerie, imagine.cale_relativa);
+        const caleMedie = path.join(folderMedii, imagine.cale_relativa);
+        const caleMica = path.join(folderMici, imagine.cale_relativa);
+
+        if (!fs.existsSync(caleOriginala)) {
+            throw new Error("Imaginea originală nu există.");
+        }
+
+        if (!fs.existsSync(caleMedie)) {
+            await sharp(caleOriginala)
+                .resize(320, 240)
+                .toFile(caleMedie);
+        }
+
+        if (!fs.existsSync(caleMica)) {
+            await sharp(caleOriginala)
+                .resize(240, 180)
+                .toFile(caleMica);
+        }
+
+        return true;
+    } catch (eroare) {
+        console.error("Eroare la prelucrarea imaginii:", imagine.cale_relativa, eroare.message);
+        return false;
+    }
+}
+
+// Testarea filtrării imaginilor pentru toate cele 24 de ore
+// for (let ora = 0; ora < 24; ora++) {
+//     const imagini = filtreazaImagini(ora);
+
+//     console.log("Ora:", ora, "| Număr de imagini:", imagini.length);
+// }
+
+/* Selectarea imaginilor în funcție de ora curentă */
+// function filtreazaImagini() {
+//    const oraCurenta = new Date().getHours();
+
+function filtreazaImagini(oraCurenta = new Date().getHours()) {
+
+    const imaginiFiltrate = obGlobal.obGalerie.imagini.filter(function(imagine) {
+        return imagine.intervale_ore.some(function(interval) {
+            return oraCurenta >= interval[0] && oraCurenta <= interval[1];
+        });
+    });
+
+    // if (imaginiFiltrate.length % 2 !== 0) {
+    //     imaginiFiltrate.pop();
+    // }
+
+    return imaginiFiltrate;
+}
+
+// Testarea filtrării imaginilor în funcție de oră
+// const oreTest = [0, 7, 8, 14, 17, 18, 23];
+
+// for (let ora of oreTest) {
+//     const imagini = filtreazaImagini(ora);
+
+//     console.log("Ora:", ora);
+//     console.log("Număr de imagini:", imagini.length);
+//     console.log(imagini.map(imagine => imagine.nume_imag));
+// }
+
+/* Pregătirea imaginilor pentru afișarea galeriei */
+// async function pregatesteGalerie() {
+//     const imaginiSelectate = filtreazaImagini();
+
+async function pregatesteGalerie(oraCurenta = new Date().getHours()) {
+    const imaginiSelectate = filtreazaImagini(oraCurenta);
+    const imaginiValide = [];
+
+    for (let imagine of imaginiSelectate) {
+        const rezultat = await genereazaImagini(imagine);
+
+        if (rezultat) {
+            imaginiValide.push(imagine);
+        }
+    }
+
+    if (imaginiValide.length % 2 !== 0) {
+        imaginiValide.pop();
+    }
+
+    return imaginiValide;
+}
+
+/* Testarea galeriei pentru toate orele zilei */
+// async function testeazaGalerie() {
+//     for (let ora = 0; ora < 24; ora++) {
+//         const imaginiFiltrate = filtreazaImagini(ora);
+//         const imaginiPregatite = await pregatesteGalerie(ora);
+
+//         console.log(
+//             "Ora:", ora,
+//             "| Selectate:", imaginiFiltrate.length,
+//             "| Afișate:", imaginiPregatite.length,
+//             "| Număr par:", imaginiPregatite.length % 2 === 0
+//         );
+//     }
+// }
+
+// testeazaGalerie();
 
 /* Afișarea personalizată a erorilor */
 function afisareEroare(res, identificator, titlu, text, imagine) {
@@ -62,6 +213,43 @@ function afisareEroare(res, identificator, titlu, text, imagine) {
         text: textFinal,
         imagine: imagineFinal
     });
+}
+
+/* Compilarea fișierelor SCSS în CSS */
+function compileazaScss(caleScss, caleCss) {
+    if (!path.isAbsolute(caleScss)) {
+        caleScss = path.join(obGlobal.folderScss, caleScss);
+    }
+
+    if (!caleCss) {
+        caleCss = path.parse(caleScss).name + ".css";
+    }
+
+    if (!path.isAbsolute(caleCss)) {
+        caleCss = path.join(obGlobal.folderCss, caleCss);
+    }
+
+    if (fs.existsSync(caleCss)) {
+        const timestamp = Date.now();
+        const numeBackup = path.parse(caleCss).name + "_" + timestamp + ".css";
+        const folderBackup = path.join(__dirname, "backup", "resurse", "css");
+        const caleBackup = path.join(folderBackup, numeBackup);
+
+        try {
+            fs.mkdirSync(folderBackup, { recursive: true });
+            fs.copyFileSync(caleCss, caleBackup);
+        } catch (eroare) {
+            console.error("Eroare la realizarea backupului:", eroare.message);
+            return;
+        }
+    }
+
+    const rezultat = sass.compile(caleScss, {
+        loadPaths: [path.join(__dirname, "node_modules")],
+        quietDeps: true,
+        silenceDeprecations: ["import"]
+    });
+    fs.writeFileSync(caleCss, rezultat.css);
 }
 
 /* Configurarea motorului de șabloane EJS */
@@ -127,7 +315,6 @@ console.log("Directorul curent de lucru:", process.cwd());
 
 /* Crearea automată a directoarelor necesare */
 const vect_foldere = ["temp", "logs", "backup", "fisiere_uploadate"];
-
 for (let folder of vect_foldere) {
     const caleFolder = path.join(__dirname, folder);
 
@@ -136,14 +323,75 @@ for (let folder of vect_foldere) {
     }
 }
 
+/* Compilarea automată a fișierelor SCSS la pornirea serverului */
+const fisiereScss = fs.readdirSync(obGlobal.folderScss);
+
+for (let fisier of fisiereScss) {
+    if (fisier.endsWith(".scss")) {
+        try {
+            compileazaScss(fisier);
+        } catch (eroare) {
+            console.error("Eroare la compilarea SCSS:", eroare.message);
+        }
+    }
+}
+
+/* Monitorizarea modificărilor fișierelor SCSS */
+const temporizatoareScss = {};
+
+fs.watch(obGlobal.folderScss, function(eveniment, fisier) {
+    if (fisier && fisier.endsWith(".scss")) {
+        clearTimeout(temporizatoareScss[fisier]);
+
+        temporizatoareScss[fisier] = setTimeout(function() {
+            const caleScss = path.join(obGlobal.folderScss, fisier);
+
+            if (fs.existsSync(caleScss)) {
+                try {
+                    compileazaScss(fisier);
+                } catch (eroare) {
+                    console.error("Eroare la compilarea SCSS:", eroare.message);
+                }
+            }
+
+            delete temporizatoareScss[fisier];
+        }, 200);
+    }
+});
+
 /* Ruta pentru favicon */
 app.get("/favicon.ico", function(req, res) {
     res.sendFile(path.join(__dirname, "resurse", "ico", "favicon.ico"));
 });
 
 /* Rutele paginii principale */
-app.get(["/", "/index", "/home"], function(req, res) {
-    res.render("pagini/index");
+app.get(["/", "/index", "/home"], async function(req, res) {
+    try {
+        const imaginiGalerie = await pregatesteGalerie();
+
+        res.render("pagini/index", {
+            imaginiGalerie: imaginiGalerie,
+            caleGalerie: obGlobal.obGalerie.cale_galerie
+        });
+    } catch (eroare) {
+        console.error("Eroare la pregătirea galeriei:", eroare.message);
+        afisareEroare(res, 500);
+    }
+});
+
+/* Ruta paginii dedicate galeriei */
+app.get("/galerie", async function(req, res) {
+    try {
+        const imaginiGalerie = await pregatesteGalerie();
+
+        res.render("pagini/galerie", {
+            imaginiGalerie: imaginiGalerie,
+            caleGalerie: obGlobal.obGalerie.cale_galerie
+        });
+    } catch (eroare) {
+        console.error("Eroare la pregătirea galeriei:", eroare.message);
+        afisareEroare(res, 500);
+    }
 });
 
 /* Gestionarea paginilor retrase definitiv */

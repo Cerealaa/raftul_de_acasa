@@ -1,0 +1,55 @@
+<section id="galerie-statica">
+    <h2>Lumea dintre pagini</h2>
+
+    <p>Descoperă frumusețea lecturii prin imagini care surprind magia cărților, liniștea bibliotecilor și bucuria momentelor petrecute printre pagini.</p>
+
+    <div id="grid-galerie">
+        <% for (let imagine of imaginiGalerie) { %>
+            <figure>
+                <picture>
+                    <source media="(max-width: 700px)"
+                        srcset="<%= caleGalerie %>/imagini_mici/<%= imagine.cale_relativa %>">
+
+                    <source media="(max-width: 1200px)"
+                        srcset="<%= caleGalerie %>/imagini_medii/<%= imagine.cale_relativa %>">
+
+                    <img src="<%= caleGalerie %>/<%= imagine.cale_relativa %>"
+                        alt="<%= imagine.alternativ || imagine.nume_imag %>"
+                        title="<%= imagine.descriere_imag %>">
+                </picture>
+
+                <figcaption><%= imagine.nume_imag %></figcaption>
+            </figure>
+        <% } %>
+    </div>
+
+    <details id="atribuire-galerie">
+        <summary>Sursele imaginilor și atribuirea autorilor</summary>
+
+        <ul>
+            <% for (let imagine of imaginiGalerie) { %>
+                <% if (imagine.atribuire) { %>
+                    <li>
+                        <strong><%= imagine.nume_imag %></strong>
+                        – <%= imagine.atribuire.autor %>
+
+                        <% if (imagine.atribuire.titlu_original) { %>
+                            <p>Titlu original: <%= imagine.atribuire.titlu_original %></p>
+                        <% } %>
+
+                        <p>
+                            <a href="<%= imagine.atribuire.sursa %>" target="_blank" rel="noopener noreferrer">Sursa originală</a>
+                            |
+                            <a href="<%= imagine.atribuire.link_licenta %>" target="_blank" rel="noopener noreferrer"><%= imagine.atribuire.licenta %></a>
+                        </p>
+
+                        <% if (imagine.atribuire.modificari) { %>
+                            <p>Modificări: <%= imagine.atribuire.modificari %></p>
+                        <% } %>
+                    </li>
+                <% } %>
+            <% } %>
+        </ul>
+    </details>
+
+</section>

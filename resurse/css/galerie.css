@@ -1,0 +1,107 @@
+@charset "UTF-8";
+/* Organizarea și numerotarea imaginilor din galerie */
+#grid-galerie {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spatiere-baza);
+  background-color: white;
+  counter-reset: numar-imagine;
+}
+#grid-galerie figure {
+  counter-increment: numar-imagine;
+  background-color: black;
+  min-width: 0;
+}
+#grid-galerie figure picture {
+  display: block;
+}
+#grid-galerie figure img {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  height: auto;
+  filter: brightness(50%);
+  transition: filter 1.2s ease;
+}
+#grid-galerie figure figcaption {
+  text-align: center;
+  color: white;
+  background-color: black;
+  padding: var(--spatiere-mica);
+  transition: color 1.2s ease, background-color 1.2s ease;
+}
+#grid-galerie figure:nth-child(8n+1) {
+  grid-column: 2;
+}
+#grid-galerie figure:nth-child(8n+2), #grid-galerie figure:nth-child(8n+4), #grid-galerie figure:nth-child(8n+8) {
+  grid-column: 3;
+}
+#grid-galerie figure:nth-child(8n+3), #grid-galerie figure:nth-child(8n+5), #grid-galerie figure:nth-child(8n+7) {
+  grid-column: 1;
+}
+#grid-galerie figure:nth-child(8n+6) {
+  grid-column: 2;
+}
+#grid-galerie figure figcaption::before {
+  content: counter(numar-imagine, decimal-leading-zero) ". ";
+  font-weight: bold;
+  color: #D2A582;
+  transition: color 1.2s ease;
+}
+#grid-galerie figure:hover img {
+  filter: brightness(100%);
+}
+#grid-galerie figure:hover figcaption {
+  color: var(--culoare-text);
+  background-color: var(--culoare-border);
+}
+#grid-galerie figure:hover figcaption::before {
+  color: var(--culoare-highlight);
+}
+
+/* Adaptarea galeriei pentru ecranele medii */
+@media screen and (max-width: 1200px) {
+  #grid-galerie {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #grid-galerie figure:nth-child(n) {
+    grid-column: auto;
+  }
+}
+/* Adaptarea galeriei pentru ecranele mici */
+@media screen and (max-width: 700px) {
+  #grid-galerie {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* Stilizarea informațiilor despre autorii imaginilor */
+#atribuire-galerie {
+  margin-top: var(--spatiere-baza);
+  padding: var(--spatiere-baza);
+  background-color: var(--culoare-fundal);
+  border: 1px solid var(--culoare-border);
+  border-radius: var(--raza-colturi);
+}
+#atribuire-galerie summary {
+  font-weight: bold;
+  color: var(--culoare-principala);
+  cursor: pointer;
+}
+#atribuire-galerie ul {
+  list-style-type: none;
+  margin-top: var(--spatiere-baza);
+}
+#atribuire-galerie li {
+  padding: var(--spatiere-mica) 0;
+  overflow-wrap: anywhere;
+}
+#atribuire-galerie li:not(:last-child) {
+  border-bottom: 1px solid var(--culoare-border);
+}
+#atribuire-galerie p {
+  margin-top: var(--spatiere-mica);
+}
+#atribuire-galerie a {
+  color: var(--culoare-highlight);
+}
