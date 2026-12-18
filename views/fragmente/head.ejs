@@ -2,6 +2,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="author" content="Teodora Cristina Petroaica">
 
+<!-- Restaurarea temei înainte de încărcarea stilurilor -->
+<script>
+    (function() {
+        let temaSalvata = "light";
+
+        try {
+            const valoare = localStorage.getItem("tema");
+
+            if (["light", "dark", "sepia"].includes(valoare)) {
+                temaSalvata = valoare;
+            }
+        } catch {
+            // Se păstrează tema implicită.
+        }
+
+        document.documentElement.dataset.tema = temaSalvata;
+
+        document.documentElement.dataset.bsTheme =
+            temaSalvata === "dark" ? "dark" : "light";
+    })();
+</script>
+
 <link rel="icon" type="image/png" href="/resurse/ico/favicon-96x96.png" sizes="96x96">
 <link rel="icon" type="image/svg+xml" href="/resurse/ico/favicon.svg">
 <link rel="shortcut icon" href="/resurse/ico/favicon.ico">
@@ -16,6 +38,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Open+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="/resurse/css/custom.css">
+<link rel="stylesheet" href="/bootstrap-icons/bootstrap-icons.min.css">
 <link rel="stylesheet" href="/resurse/css/reset.css">
 <link rel="stylesheet" href="/resurse/css/stil.css">
 <link rel="stylesheet" href="/resurse/css/meniu.css">
@@ -24,3 +47,6 @@
 
 <!-- Font Awesome -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+
+<!-- Gestionarea temelor site-ului -->
+<script src="/resurse/js/tema.js" defer></script>

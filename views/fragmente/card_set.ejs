@@ -1,0 +1,70 @@
+<article id="set-<%= set.id %>" class="card-set">
+    <div class="container-reducere-set">
+        <span class="marcaj-reducere-set">
+            <i class="fa-solid fa-tag" aria-hidden="true"></i>
+            Reducere <%= set.reducere %>%
+        </span>
+    </div>
+
+    <h4 class="titlu-set"><%= set.nume_set %></h4>
+
+    <div class="imagini-set">
+        <% if (set.imagine) { %>
+            <img class="imagine-set-dedicata"
+                src="/resurse/imagini/imagini_mici/<%= set.imagine %>"
+                alt="<%= set.nume_set %>"
+                loading="lazy">
+        <% } else { %>
+            <div class="grid-coperti-set">
+                <% for (let carte of set.carti) { %>
+                    <img src="/resurse/imagini/imagini_mici/<%= carte.imagine %>"
+                        alt="<%= carte.titlu %>"
+                        loading="lazy">
+                <% } %>
+            </div>
+        <% } %>
+    </div>
+
+    <div class="descriere-set">
+        <p><strong>Descriere:</strong></p>
+        <p><%= set.descriere_set %></p>
+    </div>
+
+    <div class="componente-set">
+        <p><strong>Cărți incluse (<%= set.numar_carti %>):</strong></p>
+
+        <ul class="lista-componente-set">
+            <% for (let carte of set.carti) { %>
+                <li>
+                    <a href="/carte/<%= carte.id %>">
+                        <%= carte.titlu %>
+                    </a>
+
+                    <span><%= formateazaPret(carte.pret) %></span>
+                </li>
+            <% } %>
+        </ul>
+    </div>
+
+    <div class="informatii-comerciale">
+        <p class="disponibilitate-carte <%= set.stoc > 0 ? 'in-stoc' : 'stoc-epuizat' %>">
+            <i class="fa-solid <%= set.stoc > 0 ? 'fa-circle-check' : 'fa-circle-xmark' %>"
+               aria-hidden="true"></i>
+            <%= set.stoc > 0 ? 'În stoc' : 'Stoc epuizat' %>
+        </p>
+
+        <div class="preturi-set">
+            <p class="pret-initial-set">
+                <del><%= formateazaPret(set.pret_initial) %></del>
+            </p>
+
+            <p class="pret-carte">
+                <%= formateazaPret(set.pret_final) %>
+            </p>
+
+            <p class="economie-set">
+                Economisești <%= formateazaPret(set.pret_initial - set.pret_final) %>
+            </p>
+        </div>
+    </div>
+</article>

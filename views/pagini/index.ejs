@@ -34,6 +34,35 @@
 
             <section id="noutati">
                 <h2>Noutăți editoriale</h2>
+
+                <% if (noutati.length > 0) { %>
+                    <div id="grid-noutati">
+                        <% for (let carte of noutati) { %>
+                            <article class="card-noutate">
+                                <a href="/carte/<%= carte.id %>" class="imagine-noutate">
+                                    <span class="marcaj-noutate">
+                                        <i class="fa-solid fa-star" aria-hidden="true"></i>
+                                        NOU
+                                    </span>
+
+                                    <img src="/resurse/imagini/imagini_mici/<%= carte.imagine %>"
+                                        alt="<%= carte.titlu %>"
+                                        loading="lazy">
+                                </a>
+
+                                <h3 class="titlu-noutate">
+                                    <a href="/carte/<%= carte.id %>">
+                                        <%= carte.titlu %>
+                                    </a>
+                                </h3>
+
+                                <p class="autor-noutate"><%= carte.autor %></p>
+                            </article>
+                        <% } %>
+                    </div>
+                <% } else { %>
+                    <p>Momentan nu avem titluri noi. Revino în curând pentru a descoperi următoarele noutăți!</p>
+                <% } %>
             </section>
 
             <section id="bestselleruri">

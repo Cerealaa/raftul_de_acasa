@@ -1,0 +1,97 @@
+<div class="modal fade" id="modal-carte" tabindex="-1"
+     role="dialog"
+     aria-labelledby="modal-titlu-carte" aria-hidden="true">
+
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h2 class="modal-title fs-5" id="modal-titlu-carte">
+                    Detaliile cărții
+                </h2>
+
+                <button type="button" class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Închide">
+                </button>
+            </div>
+
+            <div class="modal-body" id="modal-continut-carte">
+    <p id="modal-mesaj" role="status">
+        Se încarcă detaliile cărții...
+    </p>
+
+    <div id="modal-detalii-carte" hidden>
+        <div class="grid-modal-carte">
+            <figure class="imagine-modal-carte">
+                <img id="modal-imagine"
+                    src="/resurse/imagini/logo.svg"
+                    alt="">
+            </figure>
+
+            <div class="informatii-modal-carte">
+                <p id="modal-autor"></p>
+
+                <h3>Descriere</h3>
+                <p id="modal-descriere"></p>
+
+                <h3>Caracteristicile cărții</h3>
+
+                <dl class="caracteristici-modal">
+                    <dt>Categorie</dt>
+                    <dd id="modal-categorie"></dd>
+
+                    <dt>Limba</dt>
+                    <dd id="modal-limba"></dd>
+
+                    <dt>Tematici</dt>
+                    <dd id="modal-tematici"></dd>
+
+                    <dt>Tip copertă</dt>
+                    <dd id="modal-coperta"></dd>
+
+                    <dt>Număr de pagini</dt>
+                    <dd id="modal-pagini"></dd>
+
+                    <dt>Semn de carte inclus</dt>
+                    <dd id="modal-semn-carte"></dd>
+
+                    <dt>Data adăugării</dt>
+                    <dd id="modal-data"></dd>
+
+                    <dt>Cod produs</dt>
+                    <dd id="modal-cod-produs"></dd>
+                </dl>
+
+                <div class="informatii-comerciale">
+                    <div>
+                        <p id="modal-stoc"
+                           class="disponibilitate-carte"></p>
+
+                        <p id="modal-numar-exemplare"></p>
+                    </div>
+
+                    <p id="modal-pret" class="pret-carte"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+            <div class="modal-footer">
+                <button type="button"
+                        class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+                    Închide
+                </button>
+
+                <a id="modal-link-carte"
+                   class="btn btn-primary"
+                   hidden>
+                    Vezi pagina completă
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>

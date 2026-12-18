@@ -1,20 +1,26 @@
 <footer id="contact">
-    <address>
-        <b>Date de contact - Raftul de acasă</b>
-        <br>
-        Telefon: <a href="tel:+40754272743">07LIBRARIE (0754 272 743)</a>
-        <br>
-        Adresă: <a href="https://www.google.com/maps/search/?api=1&amp;query=Facultatea+de+Matematica+si+Informatica+Universitatea+din+Bucuresti" target="_blank" rel="noopener">Strada Poveștilor, nr. 12, București</a>
-        <br>
-        E-mail: <a href="mailto:contact@raftuldeacasa.librarie.ro">contact@raftuldeacasa.librarie.ro</a>
-        <br>
-        WhatsApp: <a href="https://wa.me/40754272743" target="_blank" rel="noopener">Contactează-ne pe WhatsApp</a>
-    </address>
+    <div class="grid-footer">
+        <div class="date-contact">
+            <address>
+                <b>Date de contact - Raftul de acasă</b>
+                <br>
+                Telefon: <a href="tel:+40754272743">07LIBRARIE (0754 272 743)</a>
+                <br>
+                Adresă: <a href="https://www.google.com/maps/search/?api=1&amp;query=Facultatea+de+Matematica+si+Informatica+Universitatea+din+Bucuresti" target="_blank" rel="noopener">Strada Poveștilor, nr. 12, București</a>
+                <br>
+                E-mail: <a href="mailto:contact@raftuldeacasa.librarie.ro">contact@raftuldeacasa.librarie.ro</a>
+                <br>
+                WhatsApp: <a href="https://wa.me/40754272743" target="_blank" rel="noopener">Contactează-ne pe WhatsApp</a>
+            </address>
 
-    <iframe
-        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3505.4631031824083!2d26.0995867!3d44.4355355!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40b1ff472f47f047%3A0x493984726f0235f9!2sFaculty%20of%20Mathematics%20and%20Computer%20Science!5e1!3m2!1sen!2sro!4v1796394665584!5m2!1sen!2sro"
-        width="600" height="450" title="Harta Facultății de Matematică și Informatică" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin">
-    </iframe>
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3505.4631031824083!2d26.0995867!3d44.4355355!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40b1ff472f47f047%3A0x493984726f0235f9!2sFaculty%20of%20Mathematics%20and%20Computer%20Science!5e1!3m2!1sen!2sro!4v1796394665584!5m2!1sen!2sro"
+                width="600" height="450" title="Harta Facultății de Matematică și Informatică" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin">
+            </iframe>
+        </div>
+
+        <%- include("orar") %>
+    </div>
 
     <a href="#inceput" id="link-top" aria-label="Înapoi la începutul paginii">
         <span class="cerc-top"></span>
@@ -36,3 +42,5 @@
 
     <p id="banner-printare">Acesta este un proiect școlar</p>
 </footer>
+
+<script src="/resurse/js/orar.js"></script>

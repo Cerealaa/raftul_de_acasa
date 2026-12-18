@@ -1,0 +1,48 @@
+<%
+    const program = [
+        { zi: "Luni", deschidere: "09:00", inchidere: "18:00" },
+        { zi: "Marți", deschidere: "09:00", inchidere: "18:00" },
+        { zi: "Miercuri", deschidere: "09:00", inchidere: "18:00" },
+        { zi: "Joi", deschidere: "09:00", inchidere: "18:00" },
+        { zi: "Vineri", deschidere: "09:00", inchidere: "18:00" },
+        { zi: "Sâmbătă", deschidere: "10:00", inchidere: "14:00" },
+        { zi: "Duminică", deschidere: null, inchidere: null }
+    ];
+%>
+
+<section id="orar-librarie">
+    <h2>Program relații cu clienții</h2>
+
+    <table id="tabel-orar">
+        <thead>
+            <tr>
+                <th scope="col">Ziua</th>
+                <th scope="col">Programul</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% program.forEach(function(interval, index) { %>
+                <tr data-zi="<%= (index + 1) % 7 %>"
+                    data-deschidere="<%= interval.deschidere ?? '' %>"
+                    data-inchidere="<%= interval.inchidere ?? '' %>">
+                    <th scope="row"><%= interval.zi %></th>
+                    <td>
+                        <% if (interval.deschidere !== null) { %>
+                            <time><%= interval.deschidere %></time>
+                            –
+                            <time><%= interval.inchidere %></time>
+                        <% } else { %>
+                            Închis
+                        <% } %>
+                    </td>
+                </tr>
+            <% }); %>
+        </tbody>
+    </table>
+
+    <p id="stare-librarie" role="status"></p>
+
+    <p class="mesaj-comenzi">
+        Comenzile online pot fi plasate oricând, 24/7.
+    </p>
+</section>

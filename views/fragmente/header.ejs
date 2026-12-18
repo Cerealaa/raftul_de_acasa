@@ -11,6 +11,35 @@
         </hgroup>
     </div>
 
+    <!-- Controalele pentru selectarea temei site-ului -->
+    <div id="container-tema"
+        class="ascuns-la-printare d-flex flex-wrap
+           justify-content-center justify-content-md-end
+           align-items-center gap-2 mt-2 mb-3">
+
+        <label for="selector-tema" class="form-label mb-0">
+            Temă:
+        </label>
+
+        <select id="selector-tema" class="form-select w-auto">
+            <option value="light">Clasică</option>
+            <option value="dark">Întunecată</option>
+            <option value="sepia">Sepia</option>
+        </select>
+
+        <button type="button"
+                id="buton-tema"
+                class="btn btn-light"
+                aria-label="Comută la tema întunecată"
+                title="Comută la tema întunecată">
+
+            <i id="iconita-tema"
+                class="fa-solid fa-sun"
+                aria-hidden="true"></i>
+
+        </button>
+    </div>
+
     <nav id="meniu-navigare">
         <input type="checkbox" id="comutator-meniu" aria-label="Deschide sau închide meniul">
         <label for="comutator-meniu" id="hamburger">
@@ -40,20 +69,40 @@
                     <li><a href="/#contact">Contact</a></li>
                 </ul>
             </li>
+
             <li>
-                <a href="./catalog.html" aria-label="Catalog">
+                <a href="/catalog" aria-label="Catalog">
                     <i class="fa-solid fa-book" aria-hidden="true"></i>
                     <span class="text-meniu">Catalog</span>
                 </a>
+                <input type="checkbox" id="comutator-catalog" class="comutator-submeniu" aria-label="Deschide sau închide submeniul Catalog">
+                <label for="comutator-catalog" class="buton-submeniu">
+                    <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                </label>
+                <ul class="submeniu">
+                    <li><a href="/catalog">Toate cărțile</a></li>
+
+                    <% for (let categorie of categorii) { %>
+                        <li>
+                            <a href="/catalog?categorie=<%= encodeURIComponent(categorie) %>">
+                                <%= formateazaCategorie(categorie) %>
+                            </a>
+                        </li>
+                    <% } %>
+
+                    <li><a href="/seturi">Seturi de cărți</a></li>
+                </ul>
             </li>
+
             <li>
-                <a href="./cos.html" aria-label="Coș">
+                <a href="/cos" aria-label="Coș">
                     <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
                     <span class="text-meniu">Coș</span>
                 </a>
             </li>
+
             <li>
-                <a href="./cont.html" aria-label="Contul meu">
+                <a href="/cont" aria-label="Contul meu">
                     <i class="fa-regular fa-user" aria-hidden="true"></i>
                     <span class="text-meniu">Contul meu</span>
                 </a>
@@ -62,9 +111,9 @@
                     <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
                 </label>
                 <ul class="submeniu">
-                    <li><a href="./profil.html">Profilul meu</a></li>
-                    <li><a href="./comenzi.html">Comenzile mele</a></li>
-                    <li><a href="./vouchere.html">Voucherele mele</a></li>
+                    <li><a href="/profil">Profilul meu</a></li>
+                    <li><a href="/comenzi">Comenzile mele</a></li>
+                    <li><a href="/vouchere">Voucherele mele</a></li>
                 </ul>
             </li>
         </ul>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <title><%= carte.titlu %> | Raftul de acasă</title>
+    <meta name="description" content="<%= carte.descriere %>">
+    <meta name="keywords" content="<%= carte.titlu %>, <%= carte.autor %>, <%= formateazaCategorie(carte.gen_carte) %>, librărie online, Raftul de acasă">
+    <%- include("../fragmente/head") %>
+</head>
+<body>
+    <%- include("../fragmente/header") %>
+
+    <main id="pagina-carte">
+        <article id="carte-<%= carte.id %>" class="detalii-carte">
+            <h2><%= carte.titlu %></h2>
+            <p class="autor-detalii-carte"><%= carte.autor %></p>
+
+            <div class="grid-detalii-carte">
+                <div class="coperta-detalii-carte">
+                    <% if (carte.este_noua) { %>
+                        <span class="marcaj-noutate">
+                            <i class="fa-solid fa-star" aria-hidden="true"></i>
+                            NOU
+                        </span>
+                    <% } %>
+
+                    <img src="/resurse/imagini/imagini_mari/<%= carte.imagine %>"
+                        alt="<%= carte.titlu %>">
+                </div>
+
+                <div class="informatii-detalii-carte">
+                    <section>
+                        <h3>Descriere</h3>
+                        <p><%= carte.descriere %></p>
+                    </section>
+
+                    <section>
+                        <h3>Caracteristicile cărții</h3>
+
+                        <dl class="caracteristici-detalii-carte">
+                            <dt>Categorie</dt>
+                            <dd><%= formateazaCategorie(carte.gen_carte) %></dd>
+
+                            <dt>Limba</dt>
+                            <dd><%= formateazaLimba(carte.limba) %></dd>
+
+                            <dt>Tematici</dt>
+                            <dd><%= formateazaTematici(carte.tematici) %></dd>
+
+                            <dt>Tip copertă</dt>
+                            <dd><%= formateazaCoperta(carte.tip_coperta) %></dd>
+
+                            <dt>Număr de pagini</dt>
+                            <dd><%= carte.nr_pagini %></dd>
+
+                            <dt>Semn de carte inclus</dt>
+                            <dd><%= carte.include_semn_carte ? "Da" : "Nu" %></dd>
+
+                            <dt>Data adăugării</dt>
+                            <dd>
+                                <time datetime="<%= carte.data_adaugare.toISOString() %>">
+                                    <%= formateazaData(carte.data_adaugare) %>
+                                </time>
+                            </dd>
+
+                            <dt>Cod produs</dt>
+                            <dd><%= carte.id %></dd>
+                        </dl>
+                    </section>
+
+                    <% if (editiiAlternative.length > 0) { %>
+                        <div class="selector-editii">
+                            <p><strong>Alege limba ediției:</strong></p>
+
+                            <div class="optiuni-editii">
+                                <span class="btn btn-primary" aria-current="true">
+                                    <i class="fa-solid fa-check" aria-hidden="true"></i>
+                                    <%= formateazaLimba(carte.limba) %>
+                                </span>
+
+                                <% for (let editie of editiiAlternative) { %>
+                                    <a href="/carte/<%= editie.id %>"
+                                    class="btn btn-outline-primary">
+                                        <%= formateazaLimba(editie.limba) %>
+                                    </a>
+                                <% } %>
+                            </div>
+                        </div>
+                    <% } %>
+
+                    <div class="informatii-comerciale">
+                        <p class="disponibilitate-carte <%= carte.stoc > 0 ? 'in-stoc' : 'stoc-epuizat' %>">
+                            <i class="fa-solid <%= carte.stoc > 0 ? 'fa-circle-check' : 'fa-circle-xmark' %>"
+                            aria-hidden="true"></i>
+                            <%= carte.stoc > 0 ? "În stoc" : "Stoc epuizat" %>
+                        </p>
+
+                        <p class="pret-carte">
+                            <%= formateazaPret(carte.pret) %>
+                        </p>
+                    </div>
+
+                    <p>Exemplare disponibile: <%= carte.stoc %></p>
+                </div>
+            </div>
+        </article>
+        <% if (seturi.length > 0) { %>
+            <section id="seturi-carte">
+                <h3>Descoperă seturile care includ această carte</h3>
+
+                <div class="grid-seturi-carte">
+                    <% for (let set of seturi) { %>
+                        <%- include("../fragmente/card_set", { set: set }) %>
+                    <% } %>
+                </div>
+            </section>
+        <% } %>
+
+        <% if (cartiSimilare.length > 0) { %>
+            <section id="carti-similare">
+                <h3>S-ar putea să îți placă și...</h3>
+
+                <div class="grid-carti-similare">
+                    <% for (let carteSimilara of cartiSimilare) { %>
+                        <article class="card-carte-similara">
+                            <a href="/carte/<%= carteSimilara.id %>"
+                            class="imagine-carte-similara">
+                                <img src="/resurse/imagini/imagini_mici/<%= carteSimilara.imagine %>"
+                                    alt="<%= carteSimilara.titlu %>"
+                                    loading="lazy">
+                            </a>
+
+                            <h4 class="titlu-carte-similara">
+                                <a href="/carte/<%= carteSimilara.id %>">
+                                    <%= carteSimilara.titlu %>
+                                </a>
+                            </h4>
+
+                            <p class="autor-carte-similara">
+                                <%= carteSimilara.autor %>
+                            </p>
+
+                            <p class="pret-carte">
+                                <%= formateazaPret(carteSimilara.pret) %>
+                            </p>
+                        </article>
+                    <% } %>
+                </div>
+            </section>
+        <% } %>
+    </main>
+
+    <%- include("../fragmente/footer") %>
+</body>
+</html>

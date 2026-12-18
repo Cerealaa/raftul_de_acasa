@@ -47,8 +47,22 @@ video,
 audio,
 iframe,
 .container-iframe,
-#video-lectura {
-    display: none;
+#video-lectura,
+.imagine-noutate,
+.imagine-carte,
+.coperta-detalii-carte,
+.imagini-set,
+.imagine-carte-similara,
+.marcaj-noutate,
+.ascuns-la-printare {
+    display: none !important;
+}
+
+/* Adaptarea marcajelor comerciale la printare */
+
+.container-marcaje-carte {
+    min-height: 0;
+    margin-bottom: 0;
 }
 
 #link-top {
@@ -79,14 +93,10 @@ iframe,
 /* Afișarea linkurilor ca text obișnuit */
 
 a,
-#grid-pagina a,
-#grid-pagina a:visited,
-#pagina-despre a,
-#pagina-despre a:visited,
-#meniu-navigare a {
-    color: black;
-    text-decoration: none;
-    background-image: none;
+a:visited {
+    color: black !important;
+    text-decoration: none !important;
+    background-image: none !important;
 }
 
 /* Stilizarea headerului și footerului */
@@ -213,4 +223,106 @@ body::after {
 .text-reflexie {
     margin: 0;
     color: black;
+}
+
+/* Adaptarea paginii individuale a cărții la printare */
+
+#pagina-carte {
+    max-width: none;
+    margin: 0;
+}
+
+.detalii-carte {
+    padding: 0;
+    background-color: white;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.grid-detalii-carte {
+    display: block;
+}
+
+.autor-detalii-carte {
+    margin-bottom: var(--spatiere-baza);
+}
+
+/* Adaptarea cărților similare la printare */
+
+.grid-carti-similare {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.card-carte-similara {
+    background-color: white;
+    box-shadow: none;
+    break-inside: avoid;
+}
+
+#carti-similare h3,
+#seturi-carte h3 {
+    break-after: avoid;
+}
+
+/* Adaptarea seturilor asociate cărții la printare */
+
+.grid-seturi-carte {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.grid-seturi-carte .card-set {
+    background-color: white;
+    box-shadow: none;
+    break-inside: avoid;
+}
+
+/* Adaptarea catalogului la printare */
+
+#grid-carti {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.card-carte {
+    background-color: white;
+    box-shadow: none;
+    break-inside: avoid;
+}
+
+.continut-carte {
+    display: block;
+    flex: none;
+}
+
+#sectiune-filtre {
+    display: none;
+}
+
+/* Adaptarea paginii de seturi la printare */
+
+#grid-seturi {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.card-set {
+    background-color: white;
+    box-shadow: none;
+    break-inside: avoid;
+}
+
+/* Neutralizarea temei întunecate la printare */
+html[data-bs-theme="dark"] {
+    color-scheme: light;
+
+    --bs-body-color: #2D3719;
+    --bs-body-color-rgb: 45, 55, 25;
+    --bs-body-bg: #FAF7F0;
+    --bs-body-bg-rgb: 250, 247, 240;
+    --bs-emphasis-color: #000;
+    --bs-emphasis-color-rgb: 0, 0, 0;
+    --bs-border-color: #D3C5A2;
+
+    --bs-secondary-text-emphasis: #282C16;
+    --bs-secondary-bg-subtle: #E0E2D7;
+    --bs-secondary-border-subtle: #C1C5AF;
 }

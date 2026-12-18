@@ -17,10 +17,9 @@ Desktop.ini
 ~$*
 
 # Scripturi SQL intermediare
-/carti noi.sql
-/carti originale.sql
 /carti.sql
-/purge.sql
+/seturi.sql
+/asociere_set.sql
 
 # Fragmente de cod pentru referinta
 /.txt

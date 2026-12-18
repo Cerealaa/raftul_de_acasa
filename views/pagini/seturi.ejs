@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <title>Seturi de cărți | Raftul de acasă</title>
+    <meta name="description" content="Descoperă seturile de cărți disponibile la librăria Raftul de acasă și bucură-te de poveștile preferate la prețuri reduse.">
+    <meta name="keywords" content="seturi de cărți, colecții de cărți, serii de cărți, reduceri, Raftul de acasă">
+    <%- include("../fragmente/head") %>
+</head>
+<body>
+    <%- include("../fragmente/header") %>
+
+    <main id="pagina-seturi">
+        <h2>Seturi de cărți</h2>
+
+        <p>Descoperă colecțiile noastre de cărți și bucură-te de povești complete la prețuri speciale. Cu cât setul conține mai multe cărți, cu atât reducerea este mai mare, până la 25%.</p>
+
+        <p>Număr de seturi: <%= seturi.length %></p>
+
+        <section id="lista-seturi">
+            <h3>Seturile noastre</h3>
+
+            <div id="grid-seturi">
+                <% for (let set of seturi) { %>
+                    <%- include("../fragmente/card_set", { set: set }) %>
+                <% } %>
+            </div>
+        </section>
+    </main>
+
+    <%- include("../fragmente/footer") %>
+</body>
+</html>

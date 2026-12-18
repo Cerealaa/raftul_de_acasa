@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <title>Catalog | Raftul de acasă</title>
+    <meta name="description" content="Descoperă catalogul de cărți al librăriei Raftul de acasă și alege următoarea ta lectură.">
+    <meta name="keywords" content="cărți, catalog, librărie online, lectură, Raftul de acasă">
+    <%- include("../fragmente/head") %>
+</head>
+<body>
+    <%- include("../fragmente/header") %>
+
+    <main id="pagina-catalog">
+        <h2>Catalog de cărți</h2>
+
+        <% if (categorieSelectata !== null) { %>
+            <p>Categorie: <strong><%= formateazaCategorie(categorieSelectata) %></strong></p>
+        <% } %>
+
+        <p aria-live="polite">
+            Număr de cărți: <span id="numar-rezultate"><%= carti.length %></span>
+        </p>
+
+        <%- include("../fragmente/filtre_catalog") %>
+        
+        <section id="lista-carti">
+            <h3>Cărțile noastre</h3>
+
+            <div id="mesaj-fara-rezultate"
+                class="alert alert-secondary d-none text-center mt-3"
+                role="status">
+
+                <i class="bi bi-search fs-2" aria-hidden="true"></i>
+
+                <p class="fw-bold mb-1">
+                    Nu am găsit cărți care să corespundă filtrelor selectate.
+                </p>
+
+                <p class="mb-0">
+                    Încearcă să modifici sau să elimini câteva dintre filtre.
+                </p>
+            </div>
+
+            <div id="grid-carti">
+                <% for (let carte of carti) { %>
+                    <article id="artc-<%= carte.id %>"
+                        class="card-carte <%= carte.gen_carte.replace(/\s+/g, '-') %>"
+                        tabindex="0"
+                        aria-label="Deschide detaliile pentru <%= carte.titlu %>"
+                        data-limba="<%= carte.limba %>"
+                        data-coperta="<%= carte.tip_coperta %>"
+                        data-tematici="<%= JSON.stringify(carte.tematici ?? []) %>"
+                        data-noutate="<%= carte.este_noua %>">
+                        <div class="container-marcaje-carte">
+                            <% if (carte.este_noua) { %>
+                                <span class="marcaj-noutate">
+                                    <i class="fa-solid fa-star" aria-hidden="true"></i>
+                                    NOU
+                                </span>
+                            <% } %>
+
+                            <% if (carte.cel_mai_ieftin) { %>
+                                <span class="marcaj-pret-minim">
+                                    <i class="fa-solid fa-tag" aria-hidden="true"></i>
+                                    Cel mai mic preț din categorie
+                                </span>
+                            <% } %>
+                        </div>
+                        <h4 class="titlu-carte">
+                            <a href="/carte/<%= carte.id %>">
+                                <%= carte.titlu %>
+                            </a>
+                        </h4>
+                        <p class="autor-carte"><%= carte.autor %></p>
+
+                        <div class="continut-carte">
+                            <div class="coloana-stanga">
+                                <figure class="imagine-carte">
+                                    <a href="/carte/<%= carte.id %>">
+                                        <img src="/resurse/imagini/imagini_mici/<%= carte.imagine %>"
+                                            alt="<%= carte.titlu %>"
+                                            loading="lazy">
+                                    </a>
+                                </figure>
+
+                                <ul class="caracteristici-carte">
+                                    <li>
+                                        <strong>Pagini:</strong>
+                                        <span class="nr-pagini"><%= carte.nr_pagini %></span>
+                                    </li>
+
+                                    <li>
+                                        <strong>Limba:</strong>
+                                        <span class="limba-carte"><%= formateazaLimba(carte.limba) %></span>
+                                    </li>
+
+                                    <li>
+                                        <strong>Tematici:</strong>
+                                        <span class="tematici-carte"><%= formateazaTematici(carte.tematici) %></span>
+                                    </li>
+
+                                    <li>
+                                        <strong>Data adăugării:</strong>
+                                        <% if (carte.data_adaugare) { %>
+                                            <time class="data-adaugare" datetime="<%= carte.data_adaugare.toISOString() %>">
+                                                <%= formateazaData(carte.data_adaugare) %>
+                                            </time>
+                                        <% } else { %>
+                                            <span class="data-adaugare">Nespecificată</span>
+                                        <% } %>
+                                    </li>
+                                    <li>
+                                        <strong>Semn de carte inclus:</strong>
+                                        <span class="semn-carte"><%= carte.include_semn_carte ? "Da" : "Nu" %></span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="coloana-dreapta">
+                                <p>
+                                    <strong>Categorie:</strong>
+                                    <span class="categorie-carte"><%= formateazaCategorie(carte.gen_carte) %></span>
+                                </p>
+                                <p>
+                                    <strong>Tip copertă:</strong>
+                                    <span class="tip-coperta"><%= formateazaCoperta(carte.tip_coperta) %></span>
+                                </p>
+                                <p><strong>Descriere:</strong></p>
+                                <p class="descriere-carte"><%= carte.descriere %></p>
+                            </div>
+                        </div>
+
+                        <div class="informatii-comerciale">
+                            <p class="disponibilitate-carte <%= carte.stoc > 0 ? 'in-stoc' : 'stoc-epuizat' %>">
+                                <i class="fa-solid <%= carte.stoc > 0 ? 'fa-circle-check' : 'fa-circle-xmark' %>" aria-hidden="true"></i>
+                                <%= carte.stoc > 0 ? "În stoc" : "Stoc epuizat" %>
+                            </p>
+                            <p class="pret-carte" data-pret="<%= carte.pret %>">
+                                <%= formateazaPret(carte.pret) %>
+                            </p>
+                        </div>
+                    </article>
+                <% } %>
+            </div>
+
+            <div id="container-paginare"
+                class="ascuns-la-printare d-none mt-4">
+
+                <p id="informatii-paginare"
+                class="text-center mb-3"
+                role="status"></p>
+
+                <nav class="d-none d-md-block"
+                    aria-label="Paginarea catalogului">
+                    <ul id="lista-paginare"
+                        class="pagination justify-content-center flex-wrap mb-0">
+                    </ul>
+                </nav>
+
+                <nav id="paginare-mobila"
+                    class="d-flex justify-content-center align-items-center gap-3 d-md-none"
+                    aria-label="Paginarea catalogului pe mobil">
+
+                    <button type="button"
+                            id="buton-pagina-anterioara"
+                            class="btn btn-primary"
+                            aria-label="Pagina anterioară"
+                            title="Pagina anterioară">
+                        <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                    </button>
+
+                    <span id="indicator-pagina-curenta"></span>
+
+                    <button type="button"
+                            id="buton-pagina-urmatoare"
+                            class="btn btn-primary"
+                            aria-label="Pagina următoare"
+                            title="Pagina următoare">
+                        <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                    </button>
+                </nav>
+            </div>
+        </section>
+    </main>
+
+    <%- include("../fragmente/modal_carte") %>
+    <%- include("../fragmente/footer") %>
+
+    <script src="/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="/resurse/js/modal_carte.js"></script>
+    <script src="/resurse/js/filtre_catalog.js"></script>
+</body>
+</html>

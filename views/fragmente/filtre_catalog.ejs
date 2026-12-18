@@ -1,0 +1,413 @@
+<section id="sectiune-filtre">
+    <h3>
+        <button type="button"
+                id="buton-extindere-filtre"
+                class="btn btn-primary w-100 d-flex align-items-center justify-content-between"
+                data-bs-toggle="collapse"
+                data-bs-target="#container-filtre"
+                aria-expanded="false"
+                aria-controls="container-filtre">
+
+            <span>
+                <i class="bi bi-funnel" aria-hidden="true"></i>
+                Filtrează cărțile
+            </span>
+
+            <i class="bi bi-chevron-down" aria-hidden="true"></i>
+        </button>
+    </h3>
+
+    <div id="container-filtre" class="collapse">
+        <form id="formular-filtre" novalidate>
+            <div class="row g-3">
+                <div class="col-12">
+                    <label for="filtru-categorie" class="form-label">
+                        Categorie
+                    </label>
+
+                    <select id="filtru-categorie"
+                        name="categorie"
+                        class="form-select">
+
+                        <option value="" <%= !categorieSelectata ? "selected" : "" %>>
+                            Toate cărțile
+                        </option>
+
+                        <% for (let categorie of categorii) { %>
+                            <option value="<%= categorie %>"
+                                <%= categorieSelectata === categorie ? "selected" : "" %>>
+                                <%= formateazaCategorie(categorie) %>
+                            </option>
+                        <% } %>
+                    </select>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <label for="filtru-descriere" class="form-label">
+                        Cuvânt în descriere
+                    </label>
+                    <input type="text"
+                        id="filtru-descriere"
+                        name="descriere"
+                        class="form-control"
+                        placeholder="Ex.: aventură"
+                        maxlength="<%= dateFiltre.lungime_maxima_descriere %>"
+                        aria-describedby="eroare-descriere">
+
+                    <div id="eroare-descriere" class="invalid-feedback">
+                        Introdu un text valid pentru descriere.
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <label for="filtru-autor" class="form-label">
+                        Autor
+                    </label>
+                    <input type="text"
+                        id="filtru-autor"
+                        name="autor"
+                        class="form-control"
+                        list="lista-autori"
+                        placeholder="Alege sau introdu autorul"
+                        aria-describedby="eroare-autor">
+
+                    <datalist id="lista-autori">
+                        <% for (let autor of dateFiltre.autori) { %>
+                            <option value="<%= autor %>"></option>
+                        <% } %>
+                    </datalist>
+
+                    <div id="eroare-autor" class="invalid-feedback">
+                        Selectează un autor din lista disponibilă sau lasă câmpul necompletat.
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <div class="form-label">
+                        <label for="filtru-pret">Preț maxim:</label>
+
+                        <output id="valoare-pret" for="filtru-pret">
+                            <%= formateazaPret(dateFiltre.pret_maxim) %>
+                        </output>
+                    </div>
+
+                    <input type="range"
+                        id="filtru-pret"
+                        name="pret_max"
+                        class="form-range"
+                        min="<%= dateFiltre.pret_minim %>"
+                        max="<%= dateFiltre.pret_maxim %>"
+                        step="0.01"
+                        value="<%= dateFiltre.pret_maxim %>">
+
+                    <div class="d-flex justify-content-between">
+                        <span id="pret-minim">
+                            <%= formateazaPret(dateFiltre.pret_minim) %> 
+                        </span>
+                        <span id="pret-maxim">
+                            <%= formateazaPret(dateFiltre.pret_maxim) %> 
+                        </span>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <fieldset>
+                        <legend class="form-label fs-6">Limba cărții</legend>
+
+                        <div class="d-flex flex-wrap gap-2">
+                            <input type="radio"
+                                class="btn-check"
+                                name="limba"
+                                id="limba-oricare"
+                                value=""
+                                checked>
+
+                            <label class="btn btn-outline-primary"
+                                for="limba-oricare">
+                                Oricare
+                            </label>
+
+                            <% for (let limba of dateFiltre.limbi) { %>
+                                <input type="radio"
+                                    class="btn-check"
+                                    name="limba"
+                                    id="limba-<%= limba %>"
+                                    value="<%= limba %>">
+
+                                <label class="btn btn-outline-primary"
+                                    for="limba-<%= limba %>">
+                                    <%= formateazaLimba(limba) %>
+                                </label>
+                            <% } %>
+                        </div>
+                    </fieldset>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <fieldset>
+                        <legend class="form-label fs-6">
+                            Noutăți editoriale
+                        </legend>
+
+                        <input type="checkbox"
+                            class="btn-check"
+                            id="filtru-noutati"
+                            name="noutati"
+                            value="1"
+                            <%= dateFiltre.numar_noutati === 0 ? "disabled" : "" %>>
+
+                        <label class="btn btn-outline-primary"
+                            for="filtru-noutati">
+                            <i class="fa-solid fa-star" aria-hidden="true"></i>
+                            Doar cărțile noi (<%= dateFiltre.numar_noutati %>)
+                        </label>
+                    </fieldset>
+                </div>
+
+                <div class="col-12">
+                    <div class="form-floating">
+                        <textarea id="filtru-titlu"
+                                name="titlu"
+                                class="form-control"
+                                placeholder="Începutul titlului"
+                                maxlength="<%= dateFiltre.lungime_maxima_titlu %>"
+                                aria-describedby="eroare-titlu"></textarea>
+
+                        <label for="filtru-titlu">
+                            Începutul titlului cărții
+                        </label>
+
+                        <div id="eroare-titlu" class="invalid-feedback">
+                            Introdu un început de titlu valid.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <label for="filtru-coperta" class="form-label">
+                        Tip copertă
+                    </label>
+
+                    <select id="filtru-coperta"
+                            name="coperta"
+                            class="form-select">
+
+                        <option value="" selected>Oricare</option>
+
+                        <% for (let coperta of dateFiltre.tipuri_coperta) { %>
+                            <option value="<%= coperta %>">
+                                <%= formateazaCoperta(coperta) %>
+                            </option>
+                        <% } %>
+                    </select>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <label for="filtru-tematici" class="form-label">
+                        Tematici
+                    </label>
+
+                    <select id="filtru-tematici"
+                            name="tematici"
+                            class="form-select"
+                            multiple
+                            size="5"
+                            aria-describedby="instructiuni-tematici">
+
+                        <% for (let tematica of dateFiltre.tematici) { %>
+                            <option value="<%= tematica %>">
+                                <%= formateazaTematici([tematica]) %>
+                            </option>
+                        <% } %>
+                    </select>
+
+                    <div id="instructiuni-tematici" class="form-text">
+                        Poți selecta mai multe tematici folosind
+                        Ctrl (Windows) sau Command (Mac).
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <fieldset>
+                        <legend class="fs-5">Sortare personalizată</legend>
+
+                        <div class="row g-3">
+                            <div class="col-12 col-md-6">
+                                <label for="criteriu-sortare-principal"
+                                    class="form-label">
+                                    Criteriul principal
+                                </label>
+
+                                <select id="criteriu-sortare-principal"
+                                        class="form-select">
+                                    <option value="titlu" selected>Titlu</option>
+                                    <option value="pret">Preț</option>
+                                    <option value="nrPagini">Număr de pagini</option>
+                                    <option value="raport">Raport pagini/preț</option>
+                                </select>
+
+                                <div class="d-flex flex-wrap gap-2 mt-2">
+                                    <input type="radio"
+                                        class="btn-check"
+                                        name="sens-sortare-principal"
+                                        id="sens-principal-asc"
+                                        value="asc"
+                                        checked>
+
+                                    <label class="btn btn-outline-primary"
+                                        for="sens-principal-asc">
+                                        Crescător
+                                    </label>
+
+                                    <input type="radio"
+                                        class="btn-check"
+                                        name="sens-sortare-principal"
+                                        id="sens-principal-desc"
+                                        value="desc">
+
+                                    <label class="btn btn-outline-primary"
+                                        for="sens-principal-desc">
+                                        Descrescător
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-md-6">
+                                <label for="criteriu-sortare-secundar"
+                                    class="form-label">
+                                    Criteriul secundar
+                                </label>
+
+                                <select id="criteriu-sortare-secundar"
+                                        class="form-select">
+                                    <option value="titlu" disabled>Titlu</option>
+                                    <option value="pret">Preț</option>
+                                    <option value="nrPagini">Număr de pagini</option>
+                                    <option value="raport" selected>Raport pagini/preț</option>
+                                </select>
+
+                                <div class="d-flex flex-wrap gap-2 mt-2">
+                                    <input type="radio"
+                                        class="btn-check"
+                                        name="sens-sortare-secundar"
+                                        id="sens-secundar-asc"
+                                        value="asc"
+                                        checked>
+
+                                    <label class="btn btn-outline-primary"
+                                        for="sens-secundar-asc">
+                                        Crescător
+                                    </label>
+
+                                    <input type="radio"
+                                        class="btn-check"
+                                        name="sens-sortare-secundar"
+                                        id="sens-secundar-desc"
+                                        value="desc">
+
+                                    <label class="btn btn-outline-primary"
+                                        for="sens-secundar-desc">
+                                        Descrescător
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+
+                <div id="container-eroare-filtre" class="col-12 d-none">
+                    <div id="eroare-filtre"
+                        class="alert alert-danger mb-0"
+                        role="alert">
+                    </div>
+                </div>
+
+                <div class="col-12 d-flex flex-wrap gap-2">
+                    <button type="submit"
+                            id="buton-filtrare"
+                            class="btn btn-primary"
+                            aria-label="Filtrează">
+                        <i class="bi bi-funnel" aria-hidden="true"></i>
+                        <span class="d-none d-md-inline">Filtrează</span>
+                    </button>
+
+                    <button type="button"
+                            id="buton-sortare-crescatoare"
+                            class="btn btn-primary"
+                            aria-label="Sortează crescător"
+                            title="Sortează crescător">
+                        <i class="bi bi-sort-down-alt" aria-hidden="true"></i>
+                        <span class="d-none d-md-inline">Crescător</span>
+                    </button>
+
+                    <button type="button"
+                            id="buton-sortare-descrescatoare"
+                            class="btn btn-primary"
+                            aria-label="Sortează descrescător"
+                            title="Sortează descrescător">
+                        <i class="bi bi-sort-down" aria-hidden="true"></i>
+                        <span class="d-none d-md-inline">Descrescător</span>
+                    </button>
+
+                    <button type="button"
+                            id="buton-sortare-personalizata"
+                            class="btn btn-primary"
+                            aria-label="Sortare personalizată"
+                            title="Sortare personalizată">
+                        <i class="bi bi-arrow-down-up" aria-hidden="true"></i>
+                        <span class="d-none d-md-inline">Sortare personalizată</span>
+                    </button>
+
+                    <button type="button"
+                            id="buton-calculare-preturi"
+                            class="btn btn-primary"
+                            aria-label="Calculează prețurile"
+                            title="Calculează prețurile">
+                        <i class="bi bi-calculator" aria-hidden="true"></i>
+                        <span class="d-none d-md-inline">Calculează prețurile</span>
+                    </button>
+
+                    <button type="button"
+                            id="buton-resetare"
+                            class="btn btn-secondary"
+                            aria-label="Resetează filtrele">
+                        <i class="bi bi-arrow-counterclockwise"
+                        aria-hidden="true"></i>
+                        <span class="d-none d-md-inline">Resetează</span>
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <div id="filtre-active" class="mt-3">
+        <h4>Filtre selectate</h4>
+
+        <div id="lista-filtre-active"
+            class="d-flex flex-wrap gap-2"
+            aria-live="polite">
+
+            <% if (categorieSelectata) { %>
+                <span class="marcaj-filtru d-inline-flex align-items-center gap-2
+                            bg-primary text-white rounded-pill px-3 py-1">
+
+                    <span>
+                        Categorie: <%= formateazaCategorie(categorieSelectata) %>
+                    </span>
+
+                    <a href="/catalog"
+                    id="elimina-filtru-categorie"
+                    class="text-white"
+                    aria-label="Elimină filtrul de categorie">
+
+                        <i class="bi bi-x-lg" aria-hidden="true"></i>
+                    </a>
+                </span>
+            <% } else { %>
+                <p id="mesaj-filtre-inactive" class="mb-0">
+                    Niciun filtru activ.
+                </p>
+            <% } %>
+        </div>
+    </div>
+</section>

@@ -28,6 +28,47 @@ body {
     font-family: var(--font-text);
 }
 
+/* Schemele cromatice alternative */
+@media screen {
+    /* Tema întunecată */
+    html[data-tema="dark"] body {
+        --culoare-principala: #C1D0A1;
+        --culoare-secundara: #9BAF7C;
+        --culoare-highlight: #DEA77B;
+        --culoare-fundal-secundar: #3B4633;
+        --culoare-border: #48533F;
+        --culoare-fundal: #191E18;
+        --culoare-text: #EEECE3;
+        --culoare-hover-tabel: rgba(222, 167, 123, 0.25);
+        --culoare-hover-taburi: rgba(193, 208, 161, 0.15);
+    }
+
+    /* Tema sepia */
+    html[data-tema="sepia"] body {
+        --culoare-principala: #593C27;
+        --culoare-secundara: #80603E;
+        --culoare-highlight: #A35B32;
+        --culoare-fundal-secundar: #D4B58B;
+        --culoare-border: #C7A779;
+        --culoare-fundal: #F1E0BD;
+        --culoare-text: #483322;
+        --culoare-hover-tabel: rgba(163, 91, 50, 0.25);
+        --culoare-hover-taburi: rgba(199, 167, 121, 0.5);
+    }
+
+    /* Aplicarea culorilor generale ale temelor */
+    html[data-tema="dark"] body,
+    html[data-tema="sepia"] body {
+        background-color: var(--culoare-fundal);
+        color: var(--culoare-text);
+    }
+
+    /* Păstrarea lizibilității logo-ului în tema întunecată */
+    html[data-tema="dark"] #logo {
+        background-color: #FAF7F0;
+    }
+}
+
 /* Fontul pentru titluri */
 
 h1, h2, h3, h4, h5, h6 {
@@ -112,6 +153,80 @@ header, footer {
     box-shadow: var(--umbra-zone);
 }
 
+/* Organizarea footerului */
+@media screen {
+    .grid-footer {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--spatiere-mare);
+        align-items: start;
+        margin-bottom: var(--spatiere-baza);
+    }
+
+    .date-contact {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+}
+
+@media screen and (max-width: 700px) {
+    .grid-footer {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Programul de relații cu clienții */
+#orar-librarie {
+    min-width: 0;
+    width: 100%;
+    max-width: 40rem;
+}
+
+#orar-librarie h2 {
+    margin-bottom: var(--spatiere-baza);
+    font-size: 1.3rem;
+}
+
+#tabel-orar {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#tabel-orar th,
+#tabel-orar td {
+    padding: var(--spatiere-mica);
+    border-bottom: 1px solid var(--culoare-border);
+    text-align: left;
+}
+
+#tabel-orar thead {
+    background-color: var(--culoare-secundara);
+}
+
+#tabel-orar .zi-curenta {
+    background-color: var(--culoare-border);
+    color: var(--culoare-text);
+    font-weight: bold;
+}
+
+#stare-librarie {
+    margin-top: var(--spatiere-baza);
+    font-weight: bold;
+}
+
+#stare-librarie.deschis {
+    color: #B5D99C;
+}
+
+#stare-librarie.inchis {
+    color: #F1C0A2;
+}
+
+.mesaj-comenzi {
+    font-size: 0.9rem;
+}
+
 header {
     margin-bottom: var(--spatiere-baza);
 }
@@ -194,9 +309,10 @@ iframe {
 }
 
 #contact iframe {
+    display: block;
     width: 100%;
     max-width: 37.5rem;
-    min-width: min(100%, 15rem);
+    min-width: 0;
     height: auto;
     aspect-ratio: 4 / 3;
 }
@@ -637,7 +753,7 @@ a[href^="http"]:hover::before {
 }
 
 /* Efectul de gradient radial pentru linkurile din conținut */
-main a:not(.btn) {
+main a:not(.btn):not(.marcaj-filtru a) {
     background-image: radial-gradient(
         var(--culoare-border) 0%,
         var(--culoare-border) 40%,
@@ -650,7 +766,7 @@ main a:not(.btn) {
     transition: background-size 0.4s ease;
 }
 
-main a:not(.btn):hover {
+main a:not(.btn):not(.marcaj-filtru a):hover {
     background-size: 100% 100%;
 }
 
@@ -872,5 +988,1275 @@ a:not(.btn):active {
         white-space: normal;
         padding: 0 var(--spatiere-mica);
         text-align: center;
+    }
+}
+
+/* Pagina catalogului */
+#pagina-catalog {
+    max-width: 100rem;
+    margin: var(--spatiere-mare) auto;
+}
+
+#pagina-catalog > h2 {
+    text-align: center;
+    margin-bottom: var(--spatiere-baza);
+}
+
+#lista-carti {
+    margin-top: var(--spatiere-mare);
+}
+
+#lista-carti > h3 {
+    color: var(--culoare-highlight);
+    margin-bottom: var(--spatiere-baza);
+}
+
+#grid-carti {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--spatiere-baza);
+}
+
+/* Cardurile cărților */
+.card-carte {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: var(--padding-zone);
+    background-color: var(--culoare-fundal);
+    border: 1px solid var(--culoare-border);
+    border-radius: var(--raza-colturi);
+    box-shadow: var(--umbra-zone);
+    overflow-wrap: break-word;
+}
+
+/* Marcajul pentru cel mai mic preț din categorie */
+.container-marcaje-carte {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    min-height: 3rem;
+    margin-bottom: var(--spatiere-mica);
+}
+
+.marcaj-pret-minim {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.3rem 0.6rem;
+    background-color: var(--culoare-border);
+    color: var(--culoare-principala);
+    border-radius: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* Marcajul pentru cărțile noi */
+.marcaj-noutate {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.3rem 0.6rem;
+    background-color: var(--culoare-highlight);
+    color: var(--culoare-fundal);
+    border-radius: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Titlul și autorul cărții */
+.titlu-carte {
+    font-family: var(--font-titluri);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--culoare-principala);
+    text-align: center;
+    margin-bottom: var(--spatiere-mica);
+}
+
+.titlu-carte a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.titlu-carte a:hover {
+    color: var(--culoare-highlight);
+    text-decoration: underline;
+}
+
+.autor-carte {
+    font-size: 0.9rem;
+    font-style: italic;
+    color: var(--culoare-secundara);
+    text-align: center;
+    margin-bottom: var(--spatiere-baza);
+}
+
+/* Organizarea internă a cardurilor */
+.continut-carte {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spatiere-baza);
+    align-items: start;
+    flex: 1;
+}
+
+.coloana-stanga,
+.coloana-dreapta {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spatiere-mica);
+}
+
+/* Coperțile cărților din catalog */
+.imagine-carte {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 12rem;
+    margin: 0 0 var(--spatiere-mica);
+}
+
+.imagine-carte a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+.imagine-carte img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+/* Caracteristicile cărților */
+.caracteristici-carte {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    font-size: 1rem;
+}
+
+.caracteristici-carte li,
+.coloana-dreapta p {
+    line-height: 1.5;
+    margin: 0;
+}
+
+.caracteristici-carte strong {
+    display: inline;
+    font-weight: 700;
+    color: var(--culoare-highlight);
+    margin-right: 0.2rem;
+}
+
+.caracteristici-carte li {
+    padding: 0.3rem 0;
+    border-bottom: 1px solid var(--culoare-border);
+}
+
+.caracteristici-carte li:last-child {
+    border-bottom: none;
+}
+
+/* Descrierea cărților */
+.coloana-dreapta .descriere-carte {
+    color: var(--culoare-text);
+    text-align: left;
+    line-height: 1.6;
+}
+
+/* Categoria, tipul copertei și descrierea */
+.coloana-dreapta {
+    font-size: 1rem;
+}
+
+.coloana-dreapta p {
+    margin: 0;
+}
+
+.coloana-dreapta strong {
+    display: block;
+    font-weight: 700;
+    color: var(--culoare-highlight);
+}
+
+.descriere-carte {
+    color: var(--culoare-text);
+    line-height: 1.5;
+}
+
+/* Prețul și disponibilitatea cărților */
+.informatii-comerciale {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spatiere-mica);
+    margin-top: var(--spatiere-baza);
+    padding-top: var(--spatiere-baza);
+    border-top: 1px solid var(--culoare-border);
+}
+
+.informatii-comerciale p {
+    margin: 0;
+}
+
+.disponibilitate-carte {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 0.3rem 0.6rem;
+    border-radius: 2rem;
+    color: var(--culoare-fundal);
+}
+
+.disponibilitate-carte.in-stoc {
+    background-color: var(--culoare-secundara);
+}
+
+.disponibilitate-carte.stoc-epuizat {
+    background-color: var(--culoare-highlight);
+}
+
+.pret-carte {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--culoare-highlight);
+}
+
+/* Catalog - ecrane medii */
+@media screen and (max-width: 1200px) {
+    #grid-carti {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Catalog - ecrane mici */
+@media screen and (max-width: 700px) {
+    #grid-carti {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Pagina seturilor de cărți */
+#pagina-seturi {
+    max-width: 100rem;
+    margin: var(--spatiere-mare) auto;
+}
+
+#pagina-seturi h2 {
+    text-align: center;
+    margin-bottom: var(--spatiere-baza);
+}
+
+#lista-seturi {
+    margin-top: var(--spatiere-mare);
+}
+
+#lista-seturi h3 {
+    color: var(--culoare-highlight);
+    margin-bottom: var(--spatiere-baza);
+}
+
+/* Grila seturilor de cărți */
+#grid-seturi {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--spatiere-baza);
+}
+
+/* Grila seturilor pe ecrane medii */
+@media screen and (max-width: 1200px) {
+    #grid-seturi {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Grila seturilor pe ecrane mici */
+@media screen and (max-width: 700px) {
+    #grid-seturi {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Articolele seturilor de cărți */
+.card-set {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: var(--padding-zone);
+    background-color: var(--culoare-fundal);
+    border: 1px solid var(--culoare-border);
+    border-radius: var(--raza-colturi);
+    box-shadow: var(--umbra-zone);
+    overflow-wrap: break-word;
+}
+
+/* Marcajul reducerii setului */
+.container-reducere-set {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: var(--spatiere-mica);
+}
+
+.marcaj-reducere-set {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.3rem 0.6rem;
+    background-color: var(--culoare-secundara);
+    color: var(--culoare-fundal);
+    border-radius: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+/* Titlul setului */
+.titlu-set {
+    font-family: var(--font-titluri);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--culoare-principala);
+    text-align: center;
+    margin-bottom: var(--spatiere-baza);
+}
+
+/* Imaginile seturilor */
+.imagini-set {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 14rem;
+    margin-bottom: var(--spatiere-baza);
+}
+
+/* Imaginea dedicată unui set */
+.imagine-set-dedicata {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+/* Grila coperților individuale */
+.grid-coperti-set {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    align-items: center;
+    gap: var(--spatiere-mica);
+    width: 100%;
+    height: 100%;
+}
+
+.grid-coperti-set img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+/* Descrierea și componentele setului */
+.descriere-set,
+.componente-set {
+    font-size: 1rem;
+    margin-bottom: var(--spatiere-baza);
+}
+
+.descriere-set p,
+.componente-set p {
+    margin: 0;
+}
+
+.descriere-set strong,
+.componente-set strong {
+    display: block;
+    color: var(--culoare-highlight);
+    margin-bottom: var(--spatiere-mica);
+}
+
+.descriere-set {
+    line-height: 1.6;
+}
+
+/* Lista cărților componente */
+.lista-componente-set {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.lista-componente-set li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--spatiere-mica);
+    padding: 0.3rem 0;
+    border-bottom: 1px solid var(--culoare-border);
+}
+
+.lista-componente-set li:last-child {
+    border-bottom: none;
+}
+
+.lista-componente-set a {
+    min-width: 0;
+    color: var(--culoare-principala);
+}
+
+.lista-componente-set span {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+/* Informațiile comerciale ale setului */
+.card-set .informatii-comerciale {
+    margin-top: auto;
+}
+
+.preturi-set {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.2rem;
+    margin-left: auto;
+}
+
+.pret-initial-set {
+    font-size: 0.9rem;
+    color: var(--culoare-secundara);
+}
+
+.economie-set {
+    font-size: 0.85rem;
+    color: var(--culoare-secundara);
+}
+
+/* Secțiunea de noutăți editoriale */
+#grid-noutati {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spatiere-baza);
+    margin-top: var(--spatiere-baza);
+}
+
+.card-noutate {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spatiere-mica);
+    min-width: 0;
+    padding: var(--spatiere-mica);
+    border: 1px solid var(--culoare-border);
+    border-radius: var(--raza-colturi);
+    text-align: center;
+}
+
+.imagine-noutate {
+    position: relative;
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    height: 9rem;
+}
+
+.imagine-noutate img {
+    display: block;
+    width: auto;
+    height: 100%;
+    min-width: 0;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+.titlu-noutate {
+    font-size: 1rem;
+    margin: 0;
+    overflow-wrap: break-word;
+}
+
+.autor-noutate {
+    font-size: 0.9rem;
+    font-style: italic;
+    color: var(--culoare-secundara);
+    margin: 0;
+}
+
+/* Poziționarea marcajului peste copertă */
+.imagine-noutate .marcaj-noutate {
+    position: absolute;
+    top: 0.3rem;
+    left: 0.3rem;
+    z-index: 1;
+    font-size: 0.75rem;
+    padding: 0.2rem 0.4rem;
+    background-color: color-mix(
+        in srgb,
+        var(--culoare-highlight) 80%,
+        transparent
+    );
+}
+
+/* Pagina individuală a cărții */
+#pagina-carte {
+    max-width: 80rem;
+    margin: var(--spatiere-mare) auto;
+}
+
+.detalii-carte {
+    padding: var(--padding-zone);
+    background-color: var(--culoare-fundal);
+    border: 1px solid var(--culoare-border);
+    border-radius: var(--raza-colturi);
+    box-shadow: var(--umbra-zone);
+}
+
+.detalii-carte h2 {
+    text-align: center;
+}
+
+.autor-detalii-carte {
+    text-align: center;
+    font-style: italic;
+    color: var(--culoare-secundara);
+    margin-bottom: var(--spatiere-mare);
+}
+
+.grid-detalii-carte {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: var(--spatiere-mare);
+    align-items: start;
+}
+
+.coperta-detalii-carte {
+    position: relative;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.coperta-detalii-carte img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    min-width: 0;
+    max-height: 32rem;
+    object-fit: contain;
+}
+
+.coperta-detalii-carte .marcaj-noutate {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 1;
+    background-color: color-mix(
+        in srgb,
+        var(--culoare-highlight) 80%,
+        transparent
+    );
+}
+
+.informatii-detalii-carte {
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+.informatii-detalii-carte section {
+    margin-bottom: var(--spatiere-baza);
+}
+
+.informatii-detalii-carte h3 {
+    color: var(--culoare-highlight);
+    margin-bottom: var(--spatiere-mica);
+}
+
+.caracteristici-detalii-carte {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--spatiere-mica);
+}
+
+.caracteristici-detalii-carte dt {
+    font-weight: 700;
+    color: var(--culoare-highlight);
+}
+
+.caracteristici-detalii-carte dd {
+    margin: 0;
+}
+
+.caracteristici-detalii-carte dt,
+.caracteristici-detalii-carte dd {
+    padding-bottom: var(--spatiere-mica);
+    border-bottom: 1px solid var(--culoare-border);
+}
+
+@media screen and (max-width: 700px) {
+    .grid-detalii-carte {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--spatiere-baza);
+    }
+
+    .coperta-detalii-carte img {
+        max-height: 22rem;
+    }
+}
+
+/* Seturile asociate cărții */
+#seturi-carte {
+    margin-top: var(--spatiere-mare);
+}
+
+#seturi-carte h3 {
+    color: var(--culoare-highlight);
+    margin-bottom: var(--spatiere-baza);
+}
+
+.grid-seturi-carte {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spatiere-baza);
+}
+
+@media screen and (max-width: 700px) {
+    .grid-seturi-carte {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Selectorul edițiilor disponibile */
+.selector-editii {
+    margin-top: var(--spatiere-baza);
+}
+
+.selector-editii strong {
+    color: var(--culoare-highlight);
+}
+
+.optiuni-editii {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spatiere-mica);
+    margin-top: var(--spatiere-mica);
+}
+
+/* Secțiunea de cărți similare */
+#carti-similare {
+    margin-top: var(--spatiere-mare);
+}
+
+#carti-similare h3 {
+    color: var(--culoare-highlight);
+    margin-bottom: var(--spatiere-baza);
+}
+
+.grid-carti-similare {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--spatiere-baza);
+}
+
+.card-carte-similara {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spatiere-mica);
+    min-width: 0;
+    padding: var(--padding-zone);
+    background-color: var(--culoare-fundal);
+    border: 1px solid var(--culoare-border);
+    border-radius: var(--raza-colturi);
+    box-shadow: var(--umbra-zone);
+    text-align: center;
+    overflow-wrap: break-word;
+}
+
+.imagine-carte-similara {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 12rem;
+}
+
+.imagine-carte-similara img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+.titlu-carte-similara {
+    font-size: 1.1rem;
+    color: var(--culoare-principala);
+    margin: 0;
+}
+
+.titlu-carte-similara a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.titlu-carte-similara a:hover {
+    color: var(--culoare-highlight);
+    text-decoration: underline;
+}
+
+.autor-carte-similara {
+    font-size: 0.9rem;
+    font-style: italic;
+    color: var(--culoare-secundara);
+    margin: 0;
+}
+
+.card-carte-similara .pret-carte {
+    margin-top: auto;
+}
+
+@media screen and (max-width: 700px) {
+    .grid-carti-similare {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .imagine-carte-similara {
+        height: 9rem;
+    }
+}
+
+/* Fereastra modală cu detaliile cărții */
+#modal-carte .modal-content {
+    background-color: var(--culoare-fundal);
+    color: var(--culoare-text);
+    border: 1px solid var(--culoare-border);
+    border-radius: var(--raza-colturi);
+    box-shadow: var(--umbra-zone);
+}
+
+#modal-carte .modal-header,
+#modal-carte .modal-footer {
+    border-color: var(--culoare-border);
+}
+
+#modal-titlu-carte {
+    color: var(--culoare-principala);
+    font-family: var(--font-titluri);
+    font-weight: 700;
+}
+
+.grid-modal-carte {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: var(--spatiere-baza);
+    align-items: start;
+}
+
+.imagine-modal-carte {
+    margin: 0;
+    min-width: 0;
+}
+
+.imagine-modal-carte img {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    max-height: 25rem;
+    object-fit: contain;
+}
+
+.informatii-modal-carte {
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+#modal-autor {
+    color: var(--culoare-secundara);
+    font-style: italic;
+    margin-bottom: var(--spatiere-baza);
+}
+
+.informatii-modal-carte h3 {
+    color: var(--culoare-highlight);
+    font-size: 1.15rem;
+    margin-bottom: var(--spatiere-mica);
+}
+
+#modal-descriere {
+    margin-bottom: var(--spatiere-baza);
+}
+
+.caracteristici-modal {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 var(--spatiere-mica);
+}
+
+.caracteristici-modal dt,
+.caracteristici-modal dd {
+    padding: var(--spatiere-mica) 0;
+    margin: 0;
+    border-bottom: 1px solid var(--culoare-border);
+}
+
+.caracteristici-modal dt {
+    color: var(--culoare-highlight);
+    font-weight: 700;
+}
+
+.card-carte {
+    cursor: pointer;
+}
+
+@media screen and (max-width: 700px) {
+    .grid-modal-carte {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .imagine-modal-carte img {
+        max-height: 16rem;
+    }
+}
+
+/* Evidențierea cardului la navigarea prin tastatură */
+.card-carte:focus-visible {
+    outline: 2px solid var(--culoare-highlight);
+    outline-offset: 3px;
+}
+
+/* Secțiunea de filtrare a catalogului */
+#sectiune-filtre {
+    margin: var(--spatiere-baza) 0;
+    padding: var(--padding-zone);
+    background-color: var(--culoare-fundal);
+    border: 1px solid var(--culoare-border);
+    border-radius: var(--raza-colturi);
+    box-shadow: var(--umbra-zone);
+}
+
+#sectiune-filtre h3 {
+    margin: 0;
+}
+
+#formular-filtre {
+    padding-top: var(--spatiere-baza);
+}
+
+#buton-extindere-filtre .bi-chevron-down {
+    transition: transform 0.3s ease;
+}
+
+#buton-extindere-filtre[aria-expanded="true"] .bi-chevron-down {
+    transform: rotate(180deg);
+}
+
+#valoare-pret {
+    color: var(--culoare-highlight);
+    font-weight: 700;
+}
+
+/* Marcajele filtrelor active */
+#filtre-active h4 {
+    color: var(--culoare-highlight);
+    margin-bottom: var(--spatiere-mica);
+}
+
+.marcaj-filtru {
+    max-width: 100%;
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+}
+
+.marcaj-filtru a,
+.marcaj-filtru button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 0.25rem;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+@media (hover: hover) {
+    .marcaj-filtru a:hover,
+    .marcaj-filtru button:hover {
+        background: rgba(255, 255, 255, 0.08);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #buton-extindere-filtre .bi-chevron-down,
+    .marcaj-filtru a,
+    .marcaj-filtru button {
+        transition: none;
+    }
+}
+
+/* Containerul temporar pentru statisticile prețurilor */
+#rezultat-calcul {
+    position: fixed;
+    bottom: var(--spatiere-baza);
+    left: var(--spatiere-baza);
+    z-index: 1050;
+    width: max-content;
+    max-width: calc(100% - 2 * var(--spatiere-baza));
+    padding: var(--spatiere-baza);
+    background-color: var(--culoare-principala);
+    color: var(--culoare-fundal);
+    border: 2px solid var(--culoare-border);
+    border-radius: var(--raza-colturi);
+    box-shadow: var(--umbra-zone);
+    overflow-wrap: anywhere;
+}
+
+#rezultat-calcul h3 {
+    font-size: 1.15rem;
+    color: inherit;
+    margin-bottom: var(--spatiere-mica);
+}
+
+#rezultat-calcul p {
+    margin-bottom: var(--spatiere-mica);
+}
+
+#rezultat-calcul ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#rezultat-calcul li {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--spatiere-mare);
+    padding: 0.25rem 0;
+}
+
+#rezultat-calcul li + li {
+    border-top: 1px solid var(--culoare-border);
+}
+
+/* Ascunderea cărților care nu aparțin paginii curente */
+@media screen {
+    .card-carte.ascuns-prin-paginare {
+        display: none;
+    }
+}
+
+/* Stilizarea controalelor de paginare */
+#informatii-paginare,
+#indicator-pagina-curenta {
+    color: var(--culoare-principala);
+    font-weight: 600;
+}
+
+#lista-paginare {
+    --bs-pagination-color: var(--culoare-principala);
+    --bs-pagination-bg: var(--culoare-fundal);
+    --bs-pagination-border-color: var(--culoare-border);
+
+    --bs-pagination-hover-color: var(--culoare-principala);
+    --bs-pagination-hover-bg: var(--culoare-border);
+    --bs-pagination-hover-border-color: var(--culoare-border);
+
+    --bs-pagination-active-color: var(--culoare-fundal);
+    --bs-pagination-active-bg: var(--culoare-principala);
+    --bs-pagination-active-border-color: var(--culoare-principala);
+
+    --bs-pagination-disabled-bg: var(--culoare-border);
+    --bs-pagination-disabled-border-color: var(--culoare-border);
+
+    gap: 0.3rem;
+}
+
+#lista-paginare .page-link {
+    min-width: 2.5rem;
+    margin-left: 0;
+    border-radius: 0.5rem;
+    text-align: center;
+}
+
+#paginare-mobila button {
+    min-width: 44px;
+    min-height: 44px;
+    flex-shrink: 0;
+}
+
+#indicator-pagina-curenta {
+    text-align: center;
+}
+
+/* Adaptarea structurii site-ului la tema întunecată */
+@media screen {
+    html[data-tema="dark"] #inceput,
+    html[data-tema="dark"] #contact {
+        background-color: #252D23;
+        color: var(--culoare-text);
+        border-color: var(--culoare-border);
+    }
+
+    html[data-tema="dark"] #meniu-navigare .meniu-principal .submeniu {
+        background-color: #252D23;
+        color: var(--culoare-text);
+        border: 1px solid var(--culoare-border);
+    }
+
+    html[data-tema="dark"] #meniu-navigare a:hover,
+    html[data-tema="dark"] #meniu-navigare a:focus-visible {
+        color: var(--culoare-highlight);
+    }
+
+    html[data-tema="dark"] #meniu-navigare a:focus-visible {
+        outline-color: var(--culoare-highlight);
+    }
+
+    html[data-tema="dark"] #hamburger span {
+        background-color: var(--culoare-text) !important;
+    }
+
+    html[data-tema="dark"] #tabel-orar thead,
+    html[data-tema="dark"] .anunt-promotional,
+    html[data-tema="dark"] #rezultat-calcul {
+        background-color: var(--culoare-fundal-secundar);
+        color: var(--culoare-text);
+    }
+
+    html[data-tema="dark"] #stare-librarie.deschis {
+        color: #B5D99C;
+    }
+
+    html[data-tema="dark"] #stare-librarie.inchis {
+        color: #F1C0A2;
+    }
+}
+
+/* Adaptarea variabilelor Bootstrap */
+@media screen {
+    html[data-tema="dark"] body {
+        --tema-buton-principal: #3B4633;
+        --tema-buton-secundar: #48533F;
+        --tema-buton-hover: #526447;
+        --tema-text-buton: #EEECE3;
+        --tema-focus-rgb: 193, 208, 161;
+
+        --bs-primary-rgb: 59, 70, 51;
+        --bs-secondary-rgb: 72, 83, 63;
+        --bs-body-bg-rgb: 25, 30, 24;
+        --bs-body-color-rgb: 238, 236, 227;
+        --bs-link-color-rgb: 222, 167, 123;
+    }
+
+    html[data-tema="sepia"] body {
+        --tema-buton-principal: #593C27;
+        --tema-buton-secundar: #6E5033;
+        --tema-buton-hover: #704A30;
+        --tema-text-buton: #FAF7F0;
+        --tema-focus-rgb: 163, 91, 50;
+
+        --bs-primary-rgb: 89, 60, 39;
+        --bs-secondary-rgb: 110, 80, 51;
+        --bs-body-bg-rgb: 241, 224, 189;
+        --bs-body-color-rgb: 72, 51, 34;
+        --bs-link-color-rgb: 163, 91, 50;
+    }
+
+    html:is([data-tema="dark"], [data-tema="sepia"]) body {
+        --bs-body-bg: var(--culoare-fundal);
+        --bs-body-color: var(--culoare-text);
+        --bs-emphasis-color: var(--culoare-text);
+        --bs-border-color: var(--culoare-border);
+
+        --bs-secondary-color: var(--culoare-text);
+        --bs-secondary-bg: var(--culoare-fundal-secundar);
+        --bs-tertiary-bg: var(--culoare-fundal-secundar);
+
+        --bs-link-color: var(--culoare-highlight);
+        --bs-link-hover-color: var(--culoare-principala);
+
+        --bs-secondary-text-emphasis: var(--culoare-text);
+        --bs-secondary-bg-subtle: var(--culoare-fundal-secundar);
+        --bs-secondary-border-subtle: var(--culoare-border);
+    }
+}
+
+/* Adaptarea butoanelor Bootstrap */
+@media screen {
+    html:is([data-tema="dark"], [data-tema="sepia"]) .btn-primary {
+        --tema-buton-fundal: var(--tema-buton-principal);
+    }
+
+    html:is([data-tema="dark"], [data-tema="sepia"]) .btn-secondary {
+        --tema-buton-fundal: var(--tema-buton-secundar);
+    }
+
+    html:is([data-tema="dark"], [data-tema="sepia"])
+    :is(.btn-primary, .btn-secondary) {
+        --bs-btn-color: var(--tema-text-buton);
+        --bs-btn-bg: var(--tema-buton-fundal);
+        --bs-btn-border-color: var(--tema-buton-fundal);
+
+        --bs-btn-hover-color: var(--tema-text-buton);
+        --bs-btn-hover-bg: var(--tema-buton-hover);
+        --bs-btn-hover-border-color: var(--tema-buton-hover);
+
+        --bs-btn-active-color: var(--tema-text-buton);
+        --bs-btn-active-bg: var(--tema-buton-hover);
+        --bs-btn-active-border-color: var(--tema-buton-hover);
+
+        --bs-btn-focus-shadow-rgb: var(--tema-focus-rgb);
+
+        --bs-btn-disabled-color: var(--tema-text-buton);
+        --bs-btn-disabled-bg: var(--tema-buton-fundal);
+        --bs-btn-disabled-border-color: var(--tema-buton-fundal);
+    }
+
+    html:is([data-tema="dark"], [data-tema="sepia"])
+    .btn-outline-primary {
+        --bs-btn-color: var(--culoare-principala);
+        --bs-btn-border-color: var(--culoare-principala);
+
+        --bs-btn-hover-color: var(--tema-text-buton);
+        --bs-btn-hover-bg: var(--tema-buton-principal);
+        --bs-btn-hover-border-color: var(--tema-buton-principal);
+
+        --bs-btn-active-color: var(--tema-text-buton);
+        --bs-btn-active-bg: var(--tema-buton-principal);
+        --bs-btn-active-border-color: var(--tema-buton-principal);
+
+        --bs-btn-focus-shadow-rgb: var(--tema-focus-rgb);
+
+        --bs-btn-disabled-color: var(--culoare-principala);
+        --bs-btn-disabled-border-color: var(--culoare-principala);
+    }
+}
+
+/* Adaptarea controalelor de formular și a galeriei */
+@media screen {
+    html:is([data-tema="dark"], [data-tema="sepia"])
+    :is(.form-control, .form-select):focus {
+        border-color: var(--culoare-highlight);
+        box-shadow: 0 0 0 0.25rem
+            rgba(var(--tema-focus-rgb), 0.25);
+    }
+
+    html:is([data-tema="dark"], [data-tema="sepia"])
+    .form-range::-webkit-slider-runnable-track {
+        background-color: var(--culoare-border);
+    }
+
+    html:is([data-tema="dark"], [data-tema="sepia"])
+    .form-range::-moz-range-track {
+        background-color: var(--culoare-border);
+    }
+
+    html:is([data-tema="dark"], [data-tema="sepia"])
+    .form-range::-webkit-slider-thumb {
+        background-color: var(--culoare-highlight);
+    }
+
+    html:is([data-tema="dark"], [data-tema="sepia"])
+    .form-range::-moz-range-thumb {
+        background-color: var(--culoare-highlight);
+    }
+
+    html:is([data-tema="dark"], [data-tema="sepia"])
+    #grid-galerie {
+        background-color: var(--culoare-fundal);
+    }
+
+    html:is([data-tema="dark"], [data-tema="sepia"])
+    #lista-paginare {
+        --bs-pagination-focus-color: var(--culoare-principala);
+        --bs-pagination-focus-bg: var(--culoare-border);
+        --bs-pagination-focus-box-shadow:
+            0 0 0 0.25rem rgba(var(--tema-focus-rgb), 0.25);
+    }
+}
+
+/* Stilizarea controalelor pentru selectarea temei */
+@media screen {
+    #container-tema label {
+        font-weight: 600;
+    }
+
+    #selector-tema {
+        min-height: 44px;
+        max-width: 100%;
+        border-color: var(--culoare-border);
+    }
+
+    #buton-tema {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        flex-shrink: 0;
+        font-size: 1.15rem;
+
+        --bs-btn-color: var(--culoare-principala);
+        --bs-btn-bg: var(--culoare-fundal);
+        --bs-btn-border-color: var(--culoare-border);
+
+        --bs-btn-hover-color: var(--culoare-principala);
+        --bs-btn-hover-bg: var(--culoare-border);
+        --bs-btn-hover-border-color: var(--culoare-border);
+
+        --bs-btn-active-color: var(--culoare-principala);
+        --bs-btn-active-bg: var(--culoare-border);
+        --bs-btn-active-border-color: var(--culoare-border);
+    }
+
+    html[data-tema="dark"] #buton-tema {
+        --bs-btn-color: var(--culoare-text);
+        --bs-btn-bg: var(--culoare-fundal-secundar);
+        --bs-btn-hover-color: var(--culoare-text);
+        --bs-btn-active-color: var(--culoare-text);
+    }
+
+    #selector-tema:focus-visible,
+    #buton-tema:focus-visible {
+        outline: 2px solid var(--culoare-fundal);
+        outline-offset: 3px;
+    }
+
+    html[data-tema="dark"] #selector-tema:focus-visible,
+    html[data-tema="dark"] #buton-tema:focus-visible {
+        outline-color: var(--culoare-text);
     }
 }
